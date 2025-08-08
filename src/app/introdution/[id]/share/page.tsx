@@ -1,12 +1,9 @@
 import dynamic from "next/dynamic";
 import S from "./page.module.scss";
-// import PdfPreview from "@/app/_components/pdfPreview";
 
-const PdfPreview = dynamic(() => import("@/app/_components/pdfPreview"), {
-  ssr: false,
-});
+type Params = Promise<{ id: string }>;
 
-const Share = async ({ params }: { params: { id: string } }) => {
+export default async function Share({ params }: { params: Params }) {
   const { id } = await params;
 
   const infoDataRes = await fetch(
@@ -42,11 +39,5 @@ const Share = async ({ params }: { params: { id: string } }) => {
 
   console.log("--introdutionPdf ::", introdutionPdf);
 
-  return (
-    <div className={S["container"]}>
-      {/* <PdfPreview fileUrl={introdutionPdf.url} /> */}
-    </div>
-  );
-};
-
-export default Share;
+  return <div className={S["container"]}></div>;
+}

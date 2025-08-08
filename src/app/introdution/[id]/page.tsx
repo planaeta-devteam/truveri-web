@@ -1,7 +1,10 @@
+export const dynamic = "force-dynamic";
+
 import Image from "next/image";
 import S from "./page.module.scss";
+import { Metadata } from "next";
 
-export const ECHO_NAME = {
+const ECHO_NAME = {
   PAINTING: "회화",
   DRAWING: "드로잉",
   PRINT: "판화",
@@ -58,8 +61,9 @@ type CheckedData = {
     remarkImageFileName: string[];
   };
 };
+type Params = Promise<{ id: string }>;
 
-const Introdution = async ({ params }: { params: { id: string } }) => {
+export default async function Introdution({ params }: { params: Params }) {
   const { id } = await params;
   const res = await fetch(
     `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}/v1/digital-card/${id}/checked-data`,
@@ -332,6 +336,4 @@ const Introdution = async ({ params }: { params: { id: string } }) => {
       </div>
     </>
   );
-};
-
-export default Introdution;
+}
