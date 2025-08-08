@@ -1,0 +1,107 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 210mm;
+  height: 297mm;
+  padding: 8mm;
+
+  .top {
+    flex: 1;
+
+    .thumbnailImage {
+      position: relative;
+      width: 100%;
+      height: 160mm;
+      background-color: #ddd;
+
+      > img {
+        object-fit: contain;
+      }
+    }
+
+    .title {
+      margin-top: 12mm;
+
+      p {
+        font-size: 14pt;
+        margin-top: 1mm;
+        color: #888;
+      }
+    }
+
+    .artist {
+      margin-top: 8mm;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10mm;
+
+      .name {
+        display: flex;
+        align-items: center;
+        gap: 2mm;
+
+        > span {
+          font-size: 9pt;
+          color: #888;
+        }
+      }
+
+      p {
+        font-size: 9pt;
+        margin-top: 1mm;
+        color: #888;
+      }
+    }
+  }
+
+  .info {
+    margin-top: 6mm;
+    display: flex;
+    flex-direction: column;
+    gap: 6mm;
+
+    &-type,
+    &-material,
+    &-size,
+    &-productionYear,
+    &-additional,
+    &-guarantee,
+    &-invoice,
+    &-location,
+    &-receipt {
+      display: flex;
+      align-items: flex-start;
+      gap: 4mm;
+
+      font-size: 9pt;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+    }
+  }
+
+  h1 {
+    font-size: 21pt;
+  }
+
+  h2 {
+    font-size: 12pt;
+  }
+
+  h3 {
+    flex-shrink: 0;
+    width: 50mm;
+    font-size: 10pt;
+    font-weight: 400;
+    color: #28678f;
+  }
+
+  a {
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+}
