@@ -66,10 +66,9 @@ type Params = Promise<{ id: string }>;
 export default async function Introdution({ params }: { params: Params }) {
   const { id } = await params;
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}/v1/digital-card/${id}/checked-data`,
+    `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}/v1/digital-card/${id}/checked-data?type=STATEMENT`,
     {
-      // ✅ SSR 캐싱 정책 설정 가능
-      cache: "no-store", // 항상 fresh 데이터
+      cache: "no-store",
       // next: { revalidate: 60 }, // ISR 사용 시 (선택)
     }
   );
@@ -79,7 +78,6 @@ export default async function Introdution({ params }: { params: Params }) {
   }
 
   const data = (await res.json()) as CheckedData;
-  console.log("--data::", data);
 
   const setSize = (size?: CheckedData["size"]) => {
     if (!size) return undefined;

@@ -3,6 +3,7 @@ import S from "./page.module.scss";
 import PdfPreviewWrapper from "@/app/introdution/_components/pdfPreviewWrapper";
 import DownloadBtn from "@/app/introdution/_components/downloadBtn";
 import AppBanner from "../../_components/appBanner";
+import { notFound } from "next/navigation";
 
 type Params = Promise<{ id: string }>;
 
@@ -10,18 +11,15 @@ export default async function Share({ params }: { params: Params }) {
   const { id } = await params;
 
   const infoDataRes = await fetch(
-    `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}/v1/digital-card/${id}/checked-data`,
+    `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}/v1/digital-card/${id}/checked-data?type=STATEMENT`,
     {
-      // ✅ SSR 캐싱 정책 설정 가능
-      cache: "no-store", // 항상 fresh 데이터
-      // next: { revalidate: 60 }, // ISR 사용 시 (선택)
+      cache: "no-store",
     }
   );
 
   const pdfFileRes = await fetch(
     `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}/v1/share/${id}/embeddings?type=STATEMENT`,
     {
-      // ✅ SSR 캐싱 정책 설정 가능
       cache: "no-store", // 항상 fresh 데이터
       // next: { revalidate: 60 }, // ISR 사용 시 (선택)
     }
@@ -31,7 +29,7 @@ export default async function Share({ params }: { params: Params }) {
     throw new Error("정보를 가져올 수 없습니다.");
   }
 
-  const [introdutionPdf] = (await pdfFileRes.json()) as {
+  const data = (await pdfFileRes.json()) as {
     createdAt: string;
     digitalCardId: number;
     id: number;
@@ -40,7 +38,18 @@ export default async function Share({ params }: { params: Params }) {
     url: string;
   }[];
 
-  console.log("--introdutionPdf ::", introdutionPdf);
+  if (!data.length) {
+    notFound();
+  }
+
+  const [introdutionPdf] = data as {
+    createdAt: string;
+    digitalCardId: number;
+    id: number;
+    isLatest: boolean;
+    type: "STATEMENT";
+    url: string;
+  }[];
 
   return (
     <div className={S["container"]}>
