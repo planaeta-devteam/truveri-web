@@ -2,7 +2,7 @@ export const dynamic = "force-dynamic";
 
 import Image from "next/image";
 import S from "./page.module.scss";
-import { Metadata } from "next";
+import { redirect } from "next/navigation";
 
 const ECHO_NAME = {
   PAINTING: "회화",
@@ -79,6 +79,11 @@ export default async function Introdution({ params }: { params: Params }) {
 
   const data = (await res.json()) as CheckedData;
 
+  if (!Object.keys(data).length) {
+    // 작품소개서 생성 전
+    throw new Error("정보를 가져올 수 없습니다.");
+  }
+
   const setSize = (size?: CheckedData["size"]) => {
     if (!size) return undefined;
     if (size.etc) return size.etc;
@@ -122,27 +127,18 @@ export default async function Introdution({ params }: { params: Params }) {
       : undefined;
 
     const video = data?.artWorkVideo || undefined;
-    const guarentee =
-      data?.artistCertificate || data?.workProof
-        ? {
-            artist: data?.artistCertificate
-              ? data.artistCertificate.artistCertificateFileName.map(
-                  (name, i) => ({
-                    name,
-                    url:
-                      data.artistCertificate.artistCertificateImageUrl?.[i] ||
-                      "",
-                  })
-                )
-              : undefined,
-            art: data?.workProof
-              ? data.workProof.workProofFileName.map((name, i) => ({
-                  name,
-                  url: data.workProof?.workProofUrl?.[i] || "",
-                }))
-              : undefined,
-          }
-        : undefined;
+    const guarentee = data?.workProof
+      ? data.workProof.workProofFileName.map((name, i) => ({
+          name,
+          url: data.workProof?.workProofUrl?.[i] || "",
+        }))
+      : undefined;
+    const insurance = data?.artistCertificate
+      ? data.artistCertificate.artistCertificateFileName.map((name, i) => ({
+          name,
+          url: data.artistCertificate.artistCertificateImageUrl?.[i] || "",
+        }))
+      : undefined;
     const invoice = data?.workIndex
       ? {
           name: data.workIndex.workIndexImageFileName,
@@ -168,6 +164,7 @@ export default async function Introdution({ params }: { params: Params }) {
       additional,
       video,
       guarentee,
+      insurance,
       invoice,
       location,
       receipt,
@@ -184,6 +181,7 @@ export default async function Introdution({ params }: { params: Params }) {
     additional,
     video,
     guarentee,
+    insurance,
     invoice,
     location,
     receipt,
@@ -192,6 +190,7 @@ export default async function Introdution({ params }: { params: Params }) {
   return (
     <>
       <div className={S["container"]}>
+        <h1>Artwork Information</h1>
         <div className={S["top"]}>
           <div className={S["thumbnailImage"]}>
             <Image
@@ -202,41 +201,25 @@ export default async function Introdution({ params }: { params: Params }) {
           </div>
           {title && (
             <div className={S["title"]}>
-              <h1>{title.title}</h1>
-              {(title?.titleEn || title?.titleEtc) && (
-                <p>
-                  {[title.titleEn, title.titleEtc].filter(Boolean).join(" / ")}
-                </p>
-              )}
-            </div>
-          )}
-          {artists && (
-            <div className={S["artist"]}>
-              {artists.map((artist, index) => {
-                const {
-                  artistName,
-                  artistNameEn,
-                  artistNameEtc,
-                  birthAndDath,
-                } = artist;
-                return (
-                  <div key={artist.artistName + index}>
-                    <div className={S["name"]}>
-                      <h2>{artistName}</h2> <span>{birthAndDath}</span>
-                    </div>
-                    <p></p>
-                    <p>
-                      {[artistNameEn, artistNameEtc]
-                        .filter(Boolean)
-                        .join(" / ")}
-                    </p>
-                  </div>
-                );
-              })}
+              <h2>{title.title}</h2>
+              {title?.titleEn && <p>{title.titleEn}</p>}
+              {title?.titleEtc && <p>{title.titleEtc}</p>}
             </div>
           )}
         </div>
         <div className={S["info"]}>
+          {artists && (
+            <div className={S["info-artist"]}>
+              <h3>Artist</h3>
+              <p>{artists.map(({ artistName }) => artistName).join(", ")}</p>
+            </div>
+          )}
+          {size && (
+            <div className={S["info-size"]}>
+              <h3>Size</h3>
+              <p>{size}</p>
+            </div>
+          )}
           {artType && (
             <div className={S["info-type"]}>
               <h3>Type of Art</h3>
@@ -249,12 +232,6 @@ export default async function Introdution({ params }: { params: Params }) {
               <p>{material}</p>
             </div>
           )}
-          {size && (
-            <div className={S["info-size"]}>
-              <h3>Size</h3>
-              <p>{size}</p>
-            </div>
-          )}
           {productionYear && (
             <div className={S["info-productionYear"]}>
               <h3>ProductionYear</h3>
@@ -263,75 +240,118 @@ export default async function Introdution({ params }: { params: Params }) {
           )}
         </div>
       </div>
-      <div className={S["container"]}>
-        <div className={S["info"]}>
-          {additional && (
-            <div className={S["info-additional"]}>
-              <h3>Artwork Image (additional)</h3>
-              <div className={S["list"]}>
-                {additional.map((file, i) => (
-                  <a key={file.name + i} href={file.url}>
-                    {file.name}
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
-          {video && (
-            <div className={S["info-additional"]}>
-              <h3>Artwork Video</h3>
-              <div className={S["list"]}>
-                {video.map((url, i) => (
-                  <a key={url + i} href={url}>
-                    {url}
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
-          {guarentee && (
-            <div className={S["info-guarantee"]}>
-              <h3>Authenticity Guarantee</h3>
-              <div className={S["list"]}>
-                {guarentee.artist?.map(({ name, url }, i) => (
-                  <a key={url + i} href={url}>
-                    [작가확인서] {name}
-                  </a>
-                ))}
-                {guarentee.art?.map(({ name, url }, i) => (
-                  <a key={url + i} href={url}>
-                    [작품보증서] {name}
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
-          {invoice && (
-            <div className={S["info-invoice"]}>
-              <h3>Artwork Invoice</h3>
-              <a href={invoice.url}>{invoice.name}</a>
-            </div>
-          )}
-          {location && (
-            <div className={S["info-location"]}>
-              <h3>Artwork Location</h3>
-              <p>{location}</p>
-            </div>
-          )}
-          {receipt && (
-            <div className={S["info-receipt"]}>
-              <h3>Artwork Receipt</h3>
-              <div className={S["list"]}>
-                {receipt.map(({ name, url }, i) => (
-                  <a key={url + i} href={url}>
-                    {name}
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
+      {artists && (
+        <div className={S["container"]}>
+          <h1>Artist Information</h1>
+          <div className={S["info"]}>
+            {artists.map((artist, index) => {
+              const { artistName, artistNameEn, artistNameEtc, birthAndDath } =
+                artist;
+              return (
+                <div className={S["info-artist"]}>
+                  <h3>Artist</h3>
+                  <div className={S["artist"]}>
+                    <div key={artist.artistName + index}>
+                      <div className={S["names"]}>
+                        <p className={S["name"]}>{artistName}</p>
+                        {artistNameEn && <p>{artistNameEn}</p>}
+                        {artistNameEtc && <p>{artistNameEtc}</p>}
+                      </div>
+                      <p className={S["birth"]}>{birthAndDath}</p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
+      {(additional || video || invoice || location || receipt) && (
+        <div className={S["container"]}>
+          <h1>Exhibition Information</h1>
+          <div className={S["info"]}>
+            {additional && (
+              <div className={S["info-additional"]}>
+                <h3>Artwork Image (additional)</h3>
+                <div className={S["list"]}>
+                  {additional.map((file, i) => (
+                    <a key={file.name + i} href={file.url}>
+                      {file.name}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+            {video && (
+              <div className={S["info-additional"]}>
+                <h3>Artwork Video</h3>
+                <div className={S["list"]}>
+                  {video.map((url, i) => (
+                    <a key={url + i} href={url}>
+                      {url}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+            {invoice && (
+              <div className={S["info-invoice"]}>
+                <h3>Artwork Invoice</h3>
+                <a href={invoice.url}>{invoice.name}</a>
+              </div>
+            )}
+            {location && (
+              <div className={S["info-location"]}>
+                <h3>Artwork Location</h3>
+                <p>{location}</p>
+              </div>
+            )}
+            {receipt && (
+              <div className={S["info-receipt"]}>
+                <h3>Artwork Receipt</h3>
+                <div className={S["list"]}>
+                  {receipt.map(({ name, url }, i) => (
+                    <a key={url + i} href={url}>
+                      {name}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+      {(guarentee || insurance) && (
+        <div className={S["container"]}>
+          <h1>Artwork Certificate of Authentication</h1>
+          <div className={S["info"]}>
+            {guarentee && (
+              <div className={S["info-guarantee"]}>
+                <h3>작가확인서</h3>
+                <div className={S["list"]}>
+                  {guarentee?.map(({ name, url }, i) => (
+                    <a key={url + i} href={url}>
+                      {name}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+            {insurance && (
+              <div className={S["info-guarantee"]}>
+                <h3>작품보험증서</h3>
+                <div className={S["list"]}>
+                  {insurance?.map(({ name, url }, i) => (
+                    <a key={url + i} href={url}>
+                      {name}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </>
   );
 }

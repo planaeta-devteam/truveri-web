@@ -1,4 +1,5 @@
 .container {
+  border: 1px solid #ddd;
   display: flex;
   flex-direction: column;
   width: 210mm;
@@ -21,33 +22,12 @@
 
     .title {
       margin-top: 12mm;
-
-      p {
-        font-size: 14pt;
-        margin-top: 1mm;
-        color: #888;
-      }
-    }
-
-    .artist {
-      margin-top: 8mm;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10mm;
-
-      .name {
-        display: flex;
-        align-items: center;
-        gap: 2mm;
-
-        > span {
-          font-size: 9pt;
-          color: #888;
-        }
+      h2 {
+        margin-bottom: 2mm;
       }
 
       p {
-        font-size: 9pt;
+        font-size: 12pt;
         margin-top: 1mm;
         color: #888;
       }
@@ -55,11 +35,11 @@
   }
 
   .info {
-    margin-top: 6mm;
     display: flex;
     flex-direction: column;
     gap: 6mm;
 
+    &-artist,
     &-type,
     &-material,
     &-size,
@@ -76,6 +56,29 @@
       font-size: 9pt;
     }
 
+    .artist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4mm 10mm;
+
+      .names {
+        p:not(.name) {
+          font-size: 9pt;
+          margin-top: 1mm;
+          color: #888;
+        }
+      }
+
+      .name {
+        font-size: 12pt;
+        font-weight: 700;
+      }
+
+      .birth {
+        margin-top: 2mm;
+      }
+    }
+
     .list {
       display: flex;
       flex-direction: column;
@@ -84,16 +87,20 @@
   }
 
   h1 {
+    margin-bottom: 6mm;
+    padding-bottom: 4mm;
+    border-bottom: 1mm solid #eee;
     font-size: 21pt;
+    color: #888;
   }
 
   h2 {
-    font-size: 12pt;
+    font-size: 16pt;
   }
 
   h3 {
     flex-shrink: 0;
-    width: 50mm;
+    width: 40mm;
     font-size: 10pt;
     font-weight: 400;
     color: #28678f;

@@ -7,7 +7,7 @@ import { usePlatform } from "@/hooks/usePlatform";
 
 const AppBanner = () => {
   const platform = usePlatform();
-  if (platform?.device !== "APP") return null;
+  if (platform?.device === "DESKTOP") return null;
 
   const handleAppOpen = () => {};
 

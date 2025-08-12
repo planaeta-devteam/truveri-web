@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export type DeviceType = "APP" | "DESKTOP";
+type DeviceType = "MOBILE" | "DESKTOP";
 export type PlatformType = "ios" | "aos" | "desktop";
 
 export const usePlatform = (): {
@@ -13,16 +13,16 @@ export const usePlatform = (): {
     const userAgent = navigator.userAgent.toLowerCase();
     const isApp = userAgent.includes("myappname"); // 앱 UA 식별자 설정 필요
 
-    if (isApp) {
-      if (/iphone|ipad|ipod/.test(userAgent)) {
-        setType("ios");
-      } else if (/android/.test(userAgent)) {
-        setType("aos");
-      }
+    if (/iphone|ipad|ipod/.test(userAgent)) {
+      setType("ios");
+    } else if (/android/.test(userAgent)) {
+      setType("aos");
     } else {
       setType("desktop");
     }
   }, []);
 
-  return type ? { device: type === "desktop" ? "DESKTOP" : "APP", type } : null;
+  return type
+    ? { device: type === "desktop" ? "DESKTOP" : "MOBILE", type }
+    : null;
 };
