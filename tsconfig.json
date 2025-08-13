@@ -22,7 +22,8 @@
     "paths": {
       "@/*": ["src/*"],
       "@icons/*": ["public/assets/icons/*"],
-      "@components/*": ["src/app/introdution/_components/*"]
+      "@components/*": ["src/app/introdution/_components/*"],
+      "@types/*": ["src/types/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

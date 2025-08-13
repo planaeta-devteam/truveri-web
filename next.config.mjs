@@ -2,8 +2,8 @@
 
 const nextConfig = {
   sassOptions: {
-    includePaths: ["styles"],
-    //   prependData: `@import "src/styles/_variables.scss"; @import "src/styles/_mixin.scss"; @import "src/styles/_fonts.scss";`, // prependData 옵션 추가
+    includePaths: ["src"],
+    additionalData: `@use "styles/variables" as *;`,
   },
   images: {
     formats: ["image/webp", "image/avif"],
