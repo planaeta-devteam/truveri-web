@@ -1,6 +1,17 @@
 import localFont from "next/font/local";
 import "./globals.css";
 
+const songMyung = localFont({
+  src: [
+    {
+      path: "../fonts/SongMyung-Regular.ttf",
+      style: "normal",
+      weight: "400 600 700 800",
+    },
+  ],
+  display: "swap",
+  variable: "--font-songmyung",
+});
 const pretendard = localFont({
   src: [
     {
@@ -36,7 +47,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ko">
-      <body className={`${pretendard.variable} ${pretendardJP.variable}`}>
+      <body
+        className={`${pretendard.variable} ${pretendardJP.variable} ${songMyung.variable}`}
+      >
         {children}
       </body>
     </html>
