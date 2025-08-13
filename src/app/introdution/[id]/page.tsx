@@ -248,10 +248,9 @@ export default async function Introdution({ params }: { params: Params }) {
                   </div>
                   <div className={S["photo"]}>
                     {artist?.artistPhoto ? (
-                      <Image
+                      <img
                         src={artist.artistPhoto}
                         alt={`${artist.name}_photo`}
-                        fill
                       />
                     ) : (
                       <></>
