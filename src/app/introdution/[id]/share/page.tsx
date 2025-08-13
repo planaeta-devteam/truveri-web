@@ -18,12 +18,14 @@ export default async function Share({ params }: { params: Params }) {
   );
 
   const pdfFileRes = await fetch(
-    `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}/v1/share/${id}/embeddings?type=STATEMENT`,
+    `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}/v1/share/${id}/embeddings/type?type=STATEMENT`,
     {
       cache: "no-store", // 항상 fresh 데이터
       // next: { revalidate: 60 }, // ISR 사용 시 (선택)
     }
   );
+
+  console.log("--pdfFileRes ::", pdfFileRes);
 
   if (!infoDataRes.ok || !pdfFileRes.ok) {
     throw new Error("정보를 가져올 수 없습니다.");
