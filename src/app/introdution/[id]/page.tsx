@@ -132,7 +132,7 @@ export default async function Introdution({ params }: { params: Params }) {
             </div>
           )}
         </div>
-        <div className={S["info"]}>
+        <div className={`${S["info"]} ${S["artwork"]}`}>
           {artist && (
             <div className={S["info-artist"]}>
               <h3>Artist</h3>

@@ -1,5 +1,4 @@
 .container {
-  border: 1px solid #ddd;
   display: flex;
   flex-direction: column;
   width: 210mm;
@@ -38,6 +37,10 @@
     display: flex;
     flex-direction: column;
     gap: 10mm;
+
+    &.artwork {
+      gap: 6mm;
+    }
 
     &-artist,
     &-type,

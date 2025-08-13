@@ -4,35 +4,24 @@ import "./globals.css";
 const pretendard = localFont({
   src: [
     {
-      path: "../fonts/Pretendard-Regular.woff2",
-      weight: "400",
-      style: "regular",
+      path: "../fonts/PretendardVariable.woff2",
+      style: "normal",
+      weight: "400 600 700 800",
     },
-    {
-      path: "../fonts/Pretendard-Regular.woff",
-      weight: "400",
-      style: "regular",
-    },
-    {
-      path: "../fonts/Pretendard-Medium.woff2",
-      weight: "500",
-      style: "medium",
-    },
-    { path: "../fonts/Pretendard-Medium.woff", weight: "500", style: "medium" },
-    {
-      path: "../fonts/Pretendard-SemiBold.woff2",
-      weight: "600",
-      style: "semi bold",
-    },
-    {
-      path: "../fonts/Pretendard-SemiBold.woff",
-      weight: "600",
-      style: "semi bold",
-    },
-    { path: "../fonts/Pretendard-Bold.woff2", weight: "700", style: "bold" },
-    { path: "../fonts/Pretendard-Bold.woff", weight: "700", style: "bold" },
   ],
   display: "swap",
+  variable: "--font-pretendard",
+});
+const pretendardJP = localFont({
+  src: [
+    {
+      path: "../fonts/PretendardJPVariable.woff2",
+      style: "normal",
+      weight: "400 600 700 800",
+    },
+  ],
+  display: "swap",
+  variable: "--font-pretendard-jp",
 });
 
 export const metadata = {
@@ -47,7 +36,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ko">
-      <body className={`${pretendard.className}`}>{children}</body>
+      <body className={`${pretendard.variable} ${pretendardJP.variable}`}>
+        {children}
+      </body>
     </html>
   );
 }
