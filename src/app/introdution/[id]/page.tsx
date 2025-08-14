@@ -99,7 +99,16 @@ export default async function Introdution({ params }: { params: Params }) {
   } = settingData(data);
 
   const setJsonList = (jsonStr?: string) => {
-    return jsonStr && JSON.parse(jsonStr);
+    if (jsonStr) {
+      try {
+        JSON.parse(jsonStr);
+        return;
+      } catch {
+        return [];
+      }
+    }
+
+    return undefined;
   };
 
   const hasExtra =

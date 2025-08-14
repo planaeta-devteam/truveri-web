@@ -4,6 +4,7 @@ import PdfPreviewWrapper from "@/app/introdution/_components/pdfPreviewWrapper";
 import DownloadBtn from "@/app/introdution/_components/downloadBtn";
 import AppBanner from "../../_components/appBanner";
 import { notFound } from "next/navigation";
+import AppQr from "../../_components/appQr";
 
 type Params = Promise<{ id: string }>;
 
@@ -63,10 +64,7 @@ export default async function Share({ params }: { params: Params }) {
             <DownloadBtn fileUrl={introdutionPdf.url} />
           </div>
         </div>
-        <div className={S["app"]}>
-          <div className={S["app-qr"]}>QR</div>
-          <p>APP 다운로드</p>
-        </div>
+        <AppQr />
       </div>
     </div>
   );

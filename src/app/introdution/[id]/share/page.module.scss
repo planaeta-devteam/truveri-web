@@ -24,22 +24,5 @@
         flex-direction: column;
       }
     }
-
-    .app {
-      @media (max-width: 800px) {
-        display: none;
-      }
-      &-qr {
-        width: 80px;
-        height: 80px;
-        background-color: #fff;
-      }
-
-      > p {
-        margin-top: 10px;
-        color: #fff;
-        text-align: center;
-      }
-    }
   }
 }
