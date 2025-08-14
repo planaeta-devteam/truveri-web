@@ -1,0 +1,78 @@
+$--w: 342px;
+$--h: 538px;
+
+.container {
+  max-width: max-content;
+  display: flex;
+  .front,
+  .back {
+    position: relative;
+    width: $--w;
+    height: $--h;
+  }
+
+  .front {
+    .bg {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%); /* 중앙 기준 정렬 */
+      transform-origin: center center;
+
+      width: 100%;
+      height: 100%;
+
+      &.rotated {
+        width: $--h;
+        height: $--w;
+        transform: translate(-50%, -50%) rotate(90deg);
+      }
+    }
+  }
+
+  .back {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width: 342px;
+    height: 538px;
+    padding: 24px 24px 28px;
+    background: url("/assets/images/digitalcard_bg.png") center center / cover
+      no-repeat;
+
+    .content {
+      display: flex;
+      flex-direction: column;
+
+      > .item {
+        display: flex;
+        padding: 10px 0;
+        gap: 12px;
+
+        .label {
+          flex-shrink: 0;
+          width: 100px;
+          color: #92ffce;
+          font-family: var(--font-songmyung), var(--font-pretendard), Arial,
+            "Apple SD Gothic Neo", sans-serif;
+        }
+
+        .info {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          color: #ffffff;
+          font-weight: 500;
+          line-height: 140%;
+          letter-spacing: -0.02rem;
+
+          &-sub {
+            color: #ffffffb2;
+            font-weight: 400;
+          }
+        }
+      }
+    }
+  }
+}

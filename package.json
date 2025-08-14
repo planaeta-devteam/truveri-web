@@ -12,7 +12,10 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "capture-website": "^4.2.0",
+    "image-size": "^2.0.2",
     "next": "^15.4.5",
+    "qrcode.react": "^4.2.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-pdf": "^10.0.1"

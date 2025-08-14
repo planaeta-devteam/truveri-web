@@ -8,6 +8,7 @@ import {
   ECHO_NAME,
 } from "@/types/shareCard";
 import { LinkIcon } from "@icons/index";
+import { setArtworkSize } from "@/utils/digitalcard";
 
 type Params = Promise<{ id: string }>;
 
@@ -32,16 +33,8 @@ export default async function Introdution({ params }: { params: Params }) {
     throw new Error("정보를 가져올 수 없습니다.");
   }
 
-  const setSize = (size?: CheckedData["size"]) => {
-    if (!size) return undefined;
-    if (size.etc) return size.etc;
-    if (size.depth)
-      return `${size.width}cm x ${size.height}cm x ${size.depth}cm`;
-    return `${size.width}cm x ${size.height}cm`;
-  };
-
   const settingData = (data: CheckedData) => {
-    const size = setSize(data?.size);
+    const size = setArtworkSize(data?.size);
 
     const artType = data?.artType ? ECHO_NAME[data.artType] : undefined;
 
@@ -208,7 +201,7 @@ export default async function Introdution({ params }: { params: Params }) {
           </div>
         </div>
       )}
-      {artist.map((artist, index) => {
+      {artist?.map((artist, index) => {
         const youtubeUrl = setJsonList(artist.youtubeUrl) as ArtistLinkJsonType;
         const education = setJsonList(artist.education) as ArtistRangeJsonType;
         const careerSummary = setJsonList(

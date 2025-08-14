@@ -84,10 +84,11 @@ type RemarkType = {
   remarkImageFileName: string[];
 };
 
+export type ArtType = keyof typeof ECHO_NAME;
 export interface CheckedData {
-  artType?: keyof typeof ECHO_NAME;
+  artType?: ArtType;
   title?: TitleType;
-  artist: ArtistType;
+  artist?: ArtistType;
   size?: SizeType;
   material?: string;
   productionYear?: string;
