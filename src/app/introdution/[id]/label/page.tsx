@@ -9,7 +9,7 @@ type Params = Promise<{ id: string }>;
 const Label = async ({ params }: { params: Params }) => {
   const { id } = await params;
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}/v1/digital-card/${id}/checked-data?type=STATEMENT`,
+    `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}/v1/digital-card/${id}/checked-data?type=CARD`,
     {
       cache: "no-store",
       // next: { revalidate: 60 }, // ISR 사용 시 (선택)
@@ -21,6 +21,8 @@ const Label = async ({ params }: { params: Params }) => {
   }
 
   const data = (await res.json()) as CheckedData;
+
+  console.log("---data", data);
 
   if (!Object.keys(data).length) {
     // 작품소개서 생성 전
@@ -44,7 +46,7 @@ const Label = async ({ params }: { params: Params }) => {
   const artType = data.artType ? ECHO_NAME[data.artType] : "";
 
   return (
-    <div className={S["container"]}>
+    <div className={`${S["container"]} screenshot-component`}>
       <div className={`${S["front"]} ${rotate ? S["rotated"] : ""}`}>
         <div
           className={`${S["bg"]} ${rotate ? S["rotated"] : ""}`}
