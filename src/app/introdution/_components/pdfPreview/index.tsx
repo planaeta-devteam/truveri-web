@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
@@ -11,10 +11,10 @@ pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/b
 
 interface Props {
   fileUrl: string;
-  width: number;
 }
 
-const PdfPreview = ({ fileUrl, width }: Props) => {
+const PdfPreview = ({ fileUrl }: Props) => {
+  const [width, setWidth] = useState(0);
   const [numPages, setNumPages] = useState(0);
   const [pageNumber, setPageNumber] = useState(1);
 
@@ -22,6 +22,17 @@ const PdfPreview = ({ fileUrl, width }: Props) => {
     setNumPages(numPages);
     setPageNumber(1);
   };
+
+  useEffect(() => {
+    const handleResize = () => {
+      setWidth(window.innerWidth - (33 + 20) * 2); // 화면 가로의 80%
+    };
+
+    handleResize(); // 최초 1회 실행
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   return (
     <>

@@ -1,0 +1,15 @@
+.container {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: #001a2b;
+
+  .content {
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    padding: 33px;
+  }
+}

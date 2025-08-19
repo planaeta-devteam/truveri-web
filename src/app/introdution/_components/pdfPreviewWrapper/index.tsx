@@ -10,7 +10,7 @@ interface Props {
   fileUrl: string;
 }
 const PdfPreviewWrapper = ({ fileUrl }: Props) => {
-  return <PdfPreview fileUrl={fileUrl} width={300} />;
+  return <PdfPreview fileUrl={fileUrl} />;
 };
 
 export default PdfPreviewWrapper;

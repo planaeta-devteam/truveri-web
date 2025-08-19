@@ -38,6 +38,9 @@ const pretendardJP = localFont({
 export const metadata = {
   title: "Truveri",
   description: "Truveri Web",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_BASE_URL ?? "https://truveri.co.kr"
+  ),
 };
 
 export default function RootLayout({

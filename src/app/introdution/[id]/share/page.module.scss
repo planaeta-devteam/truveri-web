@@ -1,28 +1,14 @@
-.container {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  background-color: #001a2b;
+.card {
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 16px;
+  box-shadow: 4px 6px 8px 0px #00000066;
+  box-shadow: -2px -2px 4px 0px #00000040 inset;
 
-  .content {
-    margin: auto;
+  .handler {
+    margin-top: 24px;
+    gap: 12px;
     display: flex;
-    align-items: center;
-    gap: 80px;
-
-    .card {
-      padding: 20px;
-      background-color: #fff;
-      border-radius: 16px;
-      box-shadow: 4px 6px 8px 0px #00000066;
-      box-shadow: -2px -2px 4px 0px #00000040 inset;
-
-      .handler {
-        margin-top: 24px;
-        gap: 12px;
-        display: flex;
-        flex-direction: column;
-      }
-    }
+    flex-direction: column;
   }
 }

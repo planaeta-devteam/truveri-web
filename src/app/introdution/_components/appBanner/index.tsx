@@ -24,7 +24,7 @@ const AppBanner = ({ id }: Props) => {
           openApp({
             iosScheme: `myapp://product/${id}`,
             iosStore: "https://apps.apple.com/app/truveri/id6746403031",
-            androidScheme: `planeta://detail?cardId=${id}`,
+            androidScheme: `planeta://cardView?cardId={cardId}`,
             androidPackage: "com.planaeta.truveri",
             androidStore: `https://play.google.com/store/apps/details?id=com.planaeta.truveri&referrer=cardId%3D${id}`,
           })

@@ -1,34 +1,34 @@
-import dynamic from "next/dynamic";
+import { CheckedData } from "@/types/shareCard";
+import DownloadBtn from "../../_components/downloadBtn";
+import PdfPreviewWrapper from "../../_components/pdfPreviewWrapper";
 import S from "./page.module.scss";
-import PdfPreviewWrapper from "@/app/introdution/_components/pdfPreviewWrapper";
-import DownloadBtn from "@/app/introdution/_components/downloadBtn";
-import AppBanner from "../../_components/appBanner";
 import { notFound } from "next/navigation";
-import AppQr from "../../_components/appQr";
 
-type Params = Promise<{ id: string }>;
-
-export default async function Share({ params }: { params: Params }) {
-  const { id } = await params;
+type Props = {
+  params: Promise<{ id: string }>;
+};
+const SharePage = async ({ params }: Props) => {
+  const id = (await params).id;
 
   const infoDataRes = await fetch(
     `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}/v1/digital-card/${id}/checked-data?type=STATEMENT`,
     {
-      cache: "no-store",
+      next: { revalidate: 60 },
     }
   );
 
   const pdfFileRes = await fetch(
     `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}/v1/share/${id}/embeddings/type?type=STATEMENT`,
     {
-      cache: "no-store", // 항상 fresh 데이터
-      // next: { revalidate: 60 }, // ISR 사용 시 (선택)
+      next: { revalidate: 60 },
     }
   );
 
   if (!infoDataRes.ok || !pdfFileRes.ok) {
     throw new Error("정보를 가져올 수 없습니다.");
   }
+
+  const infoData = (await infoDataRes.json()) as CheckedData;
 
   const data = (await pdfFileRes.json()) as {
     createdAt: string;
@@ -51,19 +51,14 @@ export default async function Share({ params }: { params: Params }) {
     type: "STATEMENT";
     url: string;
   }[];
-
   return (
-    <div className={S["container"]}>
-      <AppBanner id={id} />
-      <div className={S["content"]}>
-        <div className={S["card"]}>
-          <PdfPreviewWrapper fileUrl={introdutionPdf.url} />
-          <div className={S["handler"]}>
-            <DownloadBtn fileUrl={introdutionPdf.url} />
-          </div>
-        </div>
-        <AppQr />
+    <div className={S["card"]}>
+      <PdfPreviewWrapper fileUrl={introdutionPdf.url} />
+      <div className={S["handler"]}>
+        <DownloadBtn fileUrl={introdutionPdf.url} />
       </div>
     </div>
   );
-}
+};
+
+export default SharePage;
