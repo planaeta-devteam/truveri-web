@@ -2,11 +2,12 @@ $--w: 750px;
 $--h: 1050px;
 
 .container {
-  max-width: max-content;
+  // min-width: max-content;
   display: flex;
 
   .front,
   .back {
+    flex-shrink: 0;
     position: relative;
     width: $--w;
     height: $--h;
