@@ -1,0 +1,25 @@
+.pdf-page {
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  font-size: 12px;
+  color: $gray-500;
+
+  > button {
+    &:hover {
+      color: $primary-600;
+    }
+    &:disabled {
+      color: $gray-200;
+    }
+    &:not(:disabled) {
+      cursor: pointer;
+    }
+  }
+
+  > p {
+    width: 130px;
+    text-align: center;
+  }
+}

@@ -37,8 +37,6 @@ export default async function Introdution({ params }: { params: Params }) {
   const settingData = (data: CheckedData) => {
     const size = setArtworkSize(data?.size);
 
-    console.log("--data ::", data);
-
     const artType = data?.artType ? ECHO_NAME[data.artType] : undefined;
 
     const additional = data?.additionalMedia
@@ -115,9 +113,6 @@ export default async function Introdution({ params }: { params: Params }) {
     return undefined;
   };
 
-  const hasExtra =
-    additional || artWorkVideo || invoice || remarkText || receipt;
-
   const artWorkAdditionalBeforeNum = 1;
   const artWorkVideoBeforeNum =
     artWorkAdditionalBeforeNum + (additional?.length || 0);
@@ -141,6 +136,8 @@ export default async function Introdution({ params }: { params: Params }) {
                 src={data.thumbnailImage.thumbnailImageUrl}
                 alt={data.thumbnailImage.thumbnailImageFileName}
                 fill
+                priority
+                unoptimized
               />
             </div>
           </div>
@@ -199,7 +196,7 @@ export default async function Introdution({ params }: { params: Params }) {
             <h3>Artwork Image (additional)</h3>
             {url && (
               <div className={S["fullimg"]}>
-                <Image src={url} alt={name} fill />
+                <Image src={url} alt={name} fill priority unoptimized />
               </div>
             )}
           </div>
@@ -235,7 +232,7 @@ export default async function Introdution({ params }: { params: Params }) {
             <h3>Authenticity Guarantee</h3>
             {url && (
               <div className={S["fullimg"]}>
-                <Image src={url} alt={name} fill />
+                <Image src={url} alt={name} fill priority unoptimized />
               </div>
             )}
           </div>
@@ -251,7 +248,7 @@ export default async function Introdution({ params }: { params: Params }) {
             <h3>Artwork Insurance</h3>
             {url && (
               <div className={S["fullimg"]}>
-                <Image src={url} alt={name} fill />
+                <Image src={url} alt={name} fill priority unoptimized />
               </div>
             )}
           </div>
@@ -265,7 +262,13 @@ export default async function Introdution({ params }: { params: Params }) {
           <div className={`${S["info"]} ${S["invoice"]}`}>
             <h3>Artwork Invoice</h3>
             <div className={S["fullimg"]}>
-              <Image src={invoice.url} alt={invoice.name} fill />
+              <Image
+                src={invoice.url}
+                alt={invoice.name}
+                fill
+                priority
+                unoptimized
+              />
             </div>
           </div>
         </PageHeader>
@@ -280,7 +283,7 @@ export default async function Introdution({ params }: { params: Params }) {
             <h3>Artwork Receipt</h3>
             {url && (
               <div className={S["fullimg"]}>
-                <Image src={url} alt={name} fill />
+                <Image src={url} alt={name} fill priority unoptimized />
               </div>
             )}
           </div>
