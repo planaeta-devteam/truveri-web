@@ -7,8 +7,9 @@ import {
   CheckedData,
   ECHO_NAME,
 } from "@/types/shareCard";
-import { LinkIcon } from "@icons/index";
+import { FooterLogo, LinkIcon, SimpleLogo } from "@icons/index";
 import { setArtworkSize } from "@/utils/digitalcard";
+import { PropsWithChildren } from "react";
 
 type Params = Promise<{ id: string }>;
 
@@ -35,6 +36,8 @@ export default async function Introdution({ params }: { params: Params }) {
 
   const settingData = (data: CheckedData) => {
     const size = setArtworkSize(data?.size);
+
+    console.log("--data ::", data);
 
     const artType = data?.artType ? ECHO_NAME[data.artType] : undefined;
 
@@ -96,13 +99,14 @@ export default async function Introdution({ params }: { params: Params }) {
     guarentee,
     insurance,
     remarkText,
+    noteText,
   } = settingData(data);
 
   const setJsonList = (jsonStr?: string) => {
     if (jsonStr) {
       try {
-        JSON.parse(jsonStr);
-        return;
+        const data = JSON.parse(jsonStr);
+        return data;
       } catch {
         return [];
       }
@@ -114,102 +118,190 @@ export default async function Introdution({ params }: { params: Params }) {
   const hasExtra =
     additional || artWorkVideo || invoice || remarkText || receipt;
 
+  const artWorkAdditionalBeforeNum = 1;
+  const artWorkVideoBeforeNum =
+    artWorkAdditionalBeforeNum + (additional?.length || 0);
+  const artWorkGuarenteeBeforeNum = artWorkVideoBeforeNum + 1;
+  const artWorkInsuranceBeforeNum =
+    artWorkGuarenteeBeforeNum + (guarentee?.length || 0);
+  const artWorkInvoiceBeforeNum =
+    artWorkInsuranceBeforeNum + (insurance?.length || 0);
+  const artWorkReceiptBeforeNum = artWorkInvoiceBeforeNum + 1;
+  const artWorkLocationBeforeNum =
+    artWorkReceiptBeforeNum + (receipt?.length || 0);
+  const artistBeforeNum = artWorkLocationBeforeNum + 1;
+
   return (
     <>
-      <div className={S["container"]}>
-        <h1>Artwork Information</h1>
-        <div className={S["top"]}>
-          <div className={S["thumbnailImage"]}>
-            <Image
-              src={data.thumbnailImage.thumbnailImageUrl}
-              alt={data.thumbnailImage.thumbnailImageFileName}
-              fill
-            />
-          </div>
-          {title && (
-            <div className={S["title"]}>
-              <h2>{title.title}</h2>
-              {title?.titleEn && <p>{title.titleEn}</p>}
-              {title?.titleEtc && <p>{title.titleEtc}</p>}
-            </div>
-          )}
-        </div>
+      <PageHeader text="Artwork Information" pageCount={1} logo>
         <div className={`${S["info"]} ${S["artwork"]}`}>
-          {artist && (
-            <div className={S["info-artist"]}>
-              <h3>Artist</h3>
-              <p>{artist.map(({ name }) => name).join(", ")}</p>
+          <div className={S["top"]}>
+            <div className={S["thumbnailImage"]}>
+              <Image
+                src={data.thumbnailImage.thumbnailImageUrl}
+                alt={data.thumbnailImage.thumbnailImageFileName}
+                fill
+              />
             </div>
-          )}
-          {size && (
-            <div className={S["info-size"]}>
-              <h3>Size</h3>
-              <p>{size}</p>
-            </div>
-          )}
-          {artType && (
-            <div className={S["info-type"]}>
-              <h3>Type of Art</h3>
-              <p>{artType}</p>
-            </div>
-          )}
-          {material && (
-            <div className={S["info-material"]}>
-              <h3>Materials</h3>
-              <p>{material}</p>
-            </div>
-          )}
-          {productionYear && (
-            <div className={S["info-productionYear"]}>
-              <h3>ProductionYear</h3>
-              <p>{productionYear}</p>
-            </div>
-          )}
-        </div>
-      </div>
-      {hasExtra && (
-        <div className={S["container"]}>
-          <h1>Artwork Information</h1>
-          <div className={S["info"]}>
-            {additional && (
-              <div className={S["info-additional"]}>
-                <h3>Artwork Image (additional)</h3>
-                <div className={S["list"]}>
-                  {additional.map((file, i) => (
-                    <a key={file.name + i} href={file.url}>
-                      {file.name}
-                    </a>
-                  ))}
+          </div>
+          <div className={S["bottom"]}>
+            {title && (
+              <div className={S["info-row"]}>
+                <h3>Title</h3>
+                <div className={S["title-group"]}>
+                  <p className={S["title-group-ko"]}>{title.title}</p>
+                  {title?.titleEn && (
+                    <p className={S["title-group-en"]}>{title.titleEn}</p>
+                  )}
                 </div>
               </div>
             )}
-            {artWorkVideo && (
-              <div className={S["info-additional"]}>
-                <h3>Artwork Video</h3>
-                <div className={S["list"]}>
-                  {artWorkVideo.map((url, i) => (
-                    <a key={url + i} href={url}>
-                      {url}
-                    </a>
-                  ))}
-                </div>
+            {artist && (
+              <div className={S["info-row"]}>
+                <h3>Artist</h3>
+                <p>{artist[0].name}</p>
               </div>
             )}
-            {invoice && (
-              <div className={S["info-invoice"]}>
-                <h3>Artwork Invoice</h3>
-                <a href={invoice.url}>{invoice.name}</a>
+            {artType && (
+              <div className={S["info-row"]}>
+                <h3>Type of Art</h3>
+                <p>{artType}</p>
               </div>
             )}
-            {remarkText && (
-              <div className={S["info-location"]}>
-                <h3>Artwork Location</h3>
-                <p>{remarkText}</p>
+            {material && (
+              <div className={S["info-row"]}>
+                <h3>Materials</h3>
+                <p>{material}</p>
+              </div>
+            )}
+            {size && (
+              <div className={S["info-row"]}>
+                <h3>Size</h3>
+                <p>{size}</p>
+              </div>
+            )}
+            {productionYear && (
+              <div className={S["info-row"]}>
+                <h3>Year</h3>
+                <p>{productionYear}</p>
               </div>
             )}
           </div>
         </div>
+      </PageHeader>
+      {additional?.map(({ name, url }, index) => (
+        <PageHeader
+          text="Artwork Information"
+          pageCount={artWorkAdditionalBeforeNum + (index + 1)}
+          key={name + index}
+        >
+          <div className={`${S["info"]} ${S["additional"]}`}>
+            <h3>Artwork Image (additional)</h3>
+            {url && (
+              <div className={S["fullimg"]}>
+                <Image src={url} alt={name} fill />
+              </div>
+            )}
+          </div>
+        </PageHeader>
+      ))}
+
+      <PageHeader
+        text="Artwork Information"
+        pageCount={artWorkVideoBeforeNum + 1}
+      >
+        <div className={`${S["info"]} ${S["video"]}`}>
+          <h3>Artwork Video</h3>
+          <div className={S["list"]}>
+            {artWorkVideo?.map((url, i) => (
+              <div className={S["list-item"]} key={url + i}>
+                <a href={url} target="_blanck">
+                  <LinkIcon className={S["linkIcon"]} width={25} height={25} />
+                  {url}
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </PageHeader>
+
+      {guarentee?.map(({ name, url }, index) => (
+        <PageHeader
+          text="Artwork Information"
+          pageCount={artWorkGuarenteeBeforeNum + (index + 1)}
+          key={name + index}
+        >
+          <div className={`${S["info"]} ${S["guarentee"]}`}>
+            <h3>Authenticity Guarantee</h3>
+            {url && (
+              <div className={S["fullimg"]}>
+                <Image src={url} alt={name} fill />
+              </div>
+            )}
+          </div>
+        </PageHeader>
+      ))}
+      {insurance?.map(({ name, url }, index) => (
+        <PageHeader
+          text="Artwork Information"
+          pageCount={artWorkInsuranceBeforeNum + (index + 1)}
+          key={name + index}
+        >
+          <div className={`${S["info"]} ${S["insurance"]}`}>
+            <h3>Artwork Insurance</h3>
+            {url && (
+              <div className={S["fullimg"]}>
+                <Image src={url} alt={name} fill />
+              </div>
+            )}
+          </div>
+        </PageHeader>
+      ))}
+      {invoice && (
+        <PageHeader
+          text="Artwork Information"
+          pageCount={artWorkInvoiceBeforeNum + 1}
+        >
+          <div className={`${S["info"]} ${S["invoice"]}`}>
+            <h3>Artwork Invoice</h3>
+            <div className={S["fullimg"]}>
+              <Image src={invoice.url} alt={invoice.name} fill />
+            </div>
+          </div>
+        </PageHeader>
       )}
+      {receipt?.map(({ name, url }, index) => (
+        <PageHeader
+          text="Artwork Information"
+          pageCount={artWorkReceiptBeforeNum + (index + 1)}
+          key={name + index}
+        >
+          <div className={`${S["info"]} ${S["receipt"]}`}>
+            <h3>Artwork Receipt</h3>
+            {url && (
+              <div className={S["fullimg"]}>
+                <Image src={url} alt={name} fill />
+              </div>
+            )}
+          </div>
+        </PageHeader>
+      ))}
+      <PageHeader
+        text="Artwork Information"
+        pageCount={artWorkLocationBeforeNum + 1}
+      >
+        <div className={`${S["info"]} ${S["etc"]}`}>
+          <div className={S["item"]}>
+            <h3>Artwork Location</h3>
+            <p>{remarkText}</p>
+          </div>
+          <div className={S["item"]}>
+            <h3>Note</h3>
+            <p>{noteText}</p>
+          </div>
+        </div>
+      </PageHeader>
+
       {artist?.map((artist, index) => {
         const youtubeUrl = setJsonList(artist.youtubeUrl) as ArtistLinkJsonType;
         const education = setJsonList(artist.education) as ArtistRangeJsonType;
@@ -225,189 +317,239 @@ export default async function Introdution({ params }: { params: Params }) {
           artist.selectedExhibitions
         ) as ArtistSimpleJsonType;
         return (
-          <div className={S["container"]} key={artist.name + index}>
-            <h1>Artist Information</h1>
-            <div className={S["info"]}>
-              <div className={S["info-artist"]}>
-                <h3>Artist</h3>
-                <div className={S["artist"]}>
-                  <div>
+          <PageHeader
+            text="Artist Information"
+            key={artist.name + index}
+            logo
+            pageCount={artistBeforeNum + (index + 1)}
+          >
+            <div className={S["artist"]}>
+              <div className={S["artist-group"]}>
+                <div className={S["artist-info"]}>
+                  <h3>Artist</h3>
+                  <div className={S["artist-info-wrap"]}>
                     <div className={S["names"]}>
                       <p className={S["name"]}>{artist.name}</p>
                       {(artist?.nameEn || artist?.nameEtc) && (
-                        <div className={S["names-etc"]}>
+                        <div className={S["name-etc"]}>
                           {artist?.nameEn && <p>{artist.nameEn}</p>}
-                          {artist?.nameEtc && <p>{artist.nameEtc}</p>}
                         </div>
                       )}
                     </div>
-                    <div className={S["etc"]}>
-                      <p>
-                        {artist.birthDate}~{artist.deathDate}
-                      </p>
-                      <p>{artist.nationality}</p>
+                    <div className={S["birth-death"]}>
+                      <div className={S["birth-death-label"]}>
+                        Date of Birth
+                      </div>
+                      <div className={S["year"]}>
+                        <div className={S["year-item"]}>{artist.birthDate}</div>
+                        <div className={S["year-center"]}>~</div>
+                        <div className={S["year-item"]}>{artist.deathDate}</div>
+                      </div>
                     </div>
-                  </div>
-                  <div className={S["photo"]}>
-                    {artist?.artistPhoto ? (
-                      <img
-                        src={artist.artistPhoto}
-                        alt={`${artist.name}_photo`}
-                      />
-                    ) : (
-                      <></>
-                    )}
+                    <p className={S["nationality"]}>{artist.nationality}</p>
                   </div>
                 </div>
+                <div className={S["artist-photo"]}>
+                  {artist?.artistPhoto ? (
+                    <img
+                      src={artist.artistPhoto}
+                      alt={`${artist.name}_photo`}
+                    />
+                  ) : (
+                    <></>
+                  )}
+                </div>
               </div>
-
-              {education && (
-                <div className={S["info-artist"]}>
-                  <h3>Education</h3>
+              <ArtistGroup text="Education">
+                {education ? (
                   <ul className={S["list"]}>
                     {education.map((edu, index: number) => (
                       <li key={index} className={S["list-item"]}>
                         <div className={S["year"]}>
-                          <span>{edu.startYear}</span>~
-                          <span>{edu.endYear}</span>
+                          <div className={S["year-item"]}>{edu.startYear}</div>
+                          <div className={S["year-center"]}>~</div>
+                          <div className={S["year-item"]}>{edu.endYear}</div>
                         </div>
                         <p>{edu.title}</p>
                       </li>
                     ))}
                   </ul>
-                </div>
-              )}
-              {careerSummary && (
-                <div className={S["info-artist"]}>
-                  <h3>Professional Experience</h3>
+                ) : (
+                  <p className={S["list"]}>-</p>
+                )}
+              </ArtistGroup>
+              <ArtistGroup text="Professional Experience">
+                {careerSummary ? (
                   <ul className={S["list"]}>
                     {careerSummary.map((edu, index: number) => (
                       <li key={index} className={S["list-item"]}>
                         <div className={S["year"]}>
-                          <span>{edu.startYear}</span>~
-                          <span>{edu.endYear}</span>
+                          <div className={S["year-item"]}>{edu.startYear}</div>
+                          <div className={S["year-center"]}>~</div>
+                          <div className={S["year-item"]}>{edu.endYear}</div>
                         </div>
                         <p>{edu.title}</p>
                       </li>
                     ))}
                   </ul>
+                ) : (
+                  <p className={S["list"]}>-</p>
+                )}
+              </ArtistGroup>
+              <ArtistGroup text="Exhibition Information">
+                <div className={S["exhibition"]}>
+                  <div className={S["exhibition-wrap"]}>
+                    <p className={S["exhibition-title"]}>Solo Exhibitions</p>
+                    {soloExhibitions ? (
+                      <ul className={S["list"]}>
+                        {soloExhibitions.map((award, index: number) => (
+                          <li key={index} className={S["list-item"]}>
+                            <div className={S["year-item"]}>{award.year}</div>
+                            <p>{award.title}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className={S["list"]}>-</p>
+                    )}
+                  </div>
+                  <div className={S["exhibition-wrap"]}>
+                    <p className={S["exhibition-title"]}>Group Exhibitions</p>
+                    {selectedExhibitions ? (
+                      <ul className={S["list"]}>
+                        {selectedExhibitions.map((award, index: number) => (
+                          <li key={index} className={S["list-item"]}>
+                            <div className={S["year-item"]}>{award.year}</div>
+                            <p>{award.title}</p>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className={S["list"]}>-</p>
+                    )}
+                  </div>
                 </div>
-              )}
+              </ArtistGroup>
 
-              {soloExhibitions && (
-                <div className={S["info-artist"]}>
-                  <h3>Solo Exhibitions</h3>
-                  <ul className={S["list"]}>
-                    {soloExhibitions.map((award, index: number) => (
-                      <li key={index} className={S["list-item"]}>
-                        <div className={S["year"]}>{award.year}</div>
-                        <p>{award.title}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {selectedExhibitions && (
-                <div className={S["info-artist"]}>
-                  <h3>Group Exhibitions</h3>
-                  <ul className={S["list"]}>
-                    {selectedExhibitions.map((award, index: number) => (
-                      <li key={index} className={S["list-item"]}>
-                        <div className={S["year"]}>{award.year}</div>
-                        <p>{award.title}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {awards && (
-                <div className={S["info-artist"]}>
-                  <h3>Awards, Grants & Fellowship</h3>
+              <ArtistGroup text="Awards, Grants & Fellowship">
+                {awards ? (
                   <ul className={S["list"]}>
                     {awards.map((award, index: number) => (
                       <li key={index} className={S["list-item"]}>
-                        <div className={S["year"]}>{award.year}</div>
+                        <div className={S["year-item"]}>{award.year}</div>
                         <p>{award.title}</p>
                       </li>
                     ))}
                   </ul>
-                </div>
-              )}
-              {artist?.collection && (
-                <div className={S["info-artist"]}>
-                  <h3>Collections</h3>
-                  <p>{artist.collection}</p>
-                </div>
-              )}
-
-              {literature && (
-                <div className={S["info-artist"]}>
-                  <h3>Literature</h3>
+                ) : (
+                  <p className={S["list"]}>-</p>
+                )}
+              </ArtistGroup>
+              <ArtistGroup text="Collections">
+                <p className={S["list"]}>{artist.collection || "-"}</p>
+              </ArtistGroup>
+              <ArtistGroup text="Literature">
+                {literature ? (
                   <ul className={S["list"]}>
                     {literature.map((item, index: number) => (
                       <li key={index} className={S["list-item"]}>
-                        <div className={S["year"]}>{item.year}</div>
-                        <a href={item.link}>
-                          <LinkIcon />
+                        <div className={S["year-item"]}>{item.year}</div>
+                        <a href={item.link} target="_blanck">
                           {item.title}
+                          <LinkIcon
+                            className={S["linkIcon"]}
+                            width={25}
+                            height={25}
+                          />
                         </a>
                       </li>
                     ))}
                   </ul>
-                </div>
-              )}
-              {youtubeUrl && (
-                <div className={S["info-artist"]}>
-                  <h3>Video</h3>
+                ) : (
+                  <p className={S["list"]}>-</p>
+                )}
+              </ArtistGroup>
+              <ArtistGroup text="Video">
+                {youtubeUrl ? (
                   <ul className={S["list"]}>
                     {youtubeUrl.map((video, index: number) => (
                       <li key={index} className={S["list-item"]}>
-                        <div className={S["year"]}>{video.year}</div>
-                        <a href={video.link}>
-                          <LinkIcon />
+                        <div className={S["year-item"]}>{video.year}</div>
+                        <a href={video.link} target="_blanck">
                           {video.title}
+                          <LinkIcon
+                            className={S["linkIcon"]}
+                            width={25}
+                            height={25}
+                          />
                         </a>
                       </li>
                     ))}
                   </ul>
-                </div>
-              )}
+                ) : (
+                  <p className={S["list"]}>-</p>
+                )}
+              </ArtistGroup>
             </div>
-          </div>
+          </PageHeader>
         );
       })}
-      {(guarentee || insurance) && (
-        <div className={S["container"]}>
-          <h1>Artwork Certificate of Authentication</h1>
-          <div className={S["info"]}>
-            {guarentee && (
-              <div className={S["info-guarantee"]}>
-                <h3>작가확인서</h3>
-                <div className={S["list"]}>
-                  {guarentee?.map(({ name, url }, i) => (
-                    <a key={url + i} href={url}>
-                      {name}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
-            {insurance && (
-              <div className={S["info-guarantee"]}>
-                <h3>작품보험증서</h3>
-                <ul className={S["list"]}>
-                  {insurance?.map(({ name, url }, i) => (
-                    <li key={url + i}>
-                      <a href={url}>{name}</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
     </>
   );
 }
+
+interface HeaderProps extends PropsWithChildren {
+  text: string;
+  logo?: boolean;
+  pageCount: number;
+}
+const PageHeader = ({
+  text,
+  children,
+  logo = false,
+  pageCount,
+}: HeaderProps) => {
+  return (
+    <div className={S["container"]}>
+      <div className={S["pageHeader"]}>
+        <h1>{text}</h1>
+        <span>{String(pageCount).padStart(2, "0")}</span>
+        {/* <SimpleLogo /> */}
+      </div>
+      <div className={S["line"]} />
+      <div className={S["content"]}>{children}</div>
+      <div className={S["line"]} />
+      <div className={S["footer"]}>
+        {logo ? (
+          <div className={S["footer-logo"]}>
+            <FooterLogo height={20} />
+          </div>
+        ) : (
+          <p className={S["footer-txt"]}>
+            This material has been reproduced and communicated to you by or on
+            behalf of the Di Digital Card holder in accordance with section 113p
+            of the Copyright Act 1968 (Act). The material in this communication
+            may be subject to copyright under the Act. Any further reproduction
+            or communication of this material by you may be subject of copyright
+            protection under the Act © 2025 Planaeta
+          </p>
+        )}
+      </div>
+    </div>
+  );
+};
+
+interface ArtistGroupProps extends PropsWithChildren {
+  text: string;
+}
+
+const ArtistGroup = ({ text, children }: ArtistGroupProps) => {
+  return (
+    <div className={S["artist-group"]}>
+      <div className={S["artist-info"]}>
+        <h3>{text}</h3>
+        {children}
+      </div>
+    </div>
+  );
+};

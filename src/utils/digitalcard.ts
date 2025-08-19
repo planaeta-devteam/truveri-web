@@ -1,6 +1,6 @@
-import { CheckedData } from "@/types/shareCard";
+import { SizeType } from "@/types/shareCard";
 
-export const setArtworkSize = (size?: CheckedData["size"]) => {
+export const setArtworkSize = (size?: SizeType) => {
   if (!size) return undefined;
   if (size.etc) return size.etc;
   if (size.depth) return `${size.width}cm x ${size.height}cm x ${size.depth}cm`;

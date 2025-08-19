@@ -1,173 +1,367 @@
 .container {
   display: flex;
   flex-direction: column;
-  width: 210mm;
-  height: 297mm;
-  padding: 8mm;
+  width: 793px;
+  height: 1122px;
+  padding: 40px 42px 23px;
+  border: 1px solid skyblue;
 
-  .top {
-    flex: 1;
+  .pageHeader {
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px;
 
-    .thumbnailImage {
-      position: relative;
+    h1 {
       width: 100%;
-      height: 160mm;
-      background-color: #ddd;
-
-      > img {
-        object-fit: contain;
-      }
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 140%;
+      letter-spacing: -0.02rem;
+      color: $primary-900;
+      font-family: var(--font-songmyung);
     }
 
-    .title {
-      margin-top: 12mm;
-      h2 {
-        margin-bottom: 2mm;
-      }
+    span {
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 140%;
+      letter-spacing: -0.02rem;
+      color: $gray-200;
+    }
+  }
 
-      p {
-        font-size: 12pt;
-        margin-top: 1mm;
-        color: #888;
-      }
+  .line {
+    height: 6px;
+    background: linear-gradient(90deg, #0b318f 0%, #66bf97 50%, #0b318f 100%);
+  }
+
+  .content {
+    display: flex;
+    flex: 1;
+
+    h2 {
+      font-size: 16pt;
+    }
+
+    h3 {
+      flex-shrink: 0;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 140%;
+      letter-spacing: -0.02rem;
+      font-family: var(--font-songmyung);
+      color: $primary-600;
+    }
+  }
+
+  .footer {
+    height: 52px;
+
+    &-logo {
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    &-txt {
+      margin-top: 13px;
+      font-size: 10px;
+      font-weight: 400;
+      line-height: 130%;
+      letter-spacing: -0.02rem;
+      color: $gray-200;
     }
   }
 
   .info {
+    width: 100%;
     display: flex;
-    flex-direction: column;
-    gap: 10mm;
 
     &.artwork {
-      gap: 6mm;
-    }
+      flex-direction: column;
 
-    &-artist,
-    &-type,
-    &-material,
-    &-size,
-    &-productionYear,
-    &-additional,
-    &-guarantee,
-    &-invoice,
-    &-location,
-    &-receipt {
-      display: flex;
-      align-items: flex-start;
-      gap: 8mm;
+      .top {
+        padding: 28px 41px;
+        border-bottom: 2px solid $primary-200;
 
-      font-size: 9pt;
-    }
+        .thumbnailImage {
+          position: relative;
+          width: 100%;
+          height: 552px;
+          background-color: $gray-100;
 
-    .artist {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      gap: 4mm 10mm;
-
-      .names {
-        p:not(.name) {
-          margin-top: 1mm;
-          font-size: 12pt;
-          color: #888;
-        }
-
-        .name {
-          font-size: 16pt;
-          font-weight: 700;
-        }
-
-        &-etc {
-          margin-top: 2mm;
+          > img {
+            object-fit: contain;
+          }
         }
       }
 
-      .etc {
+      .bottom {
+        margin-top: 28px;
+        margin-bottom: 28px;
         display: flex;
         flex-direction: column;
-        gap: 1mm;
-        margin-top: 4mm;
-        font-size: 10pt;
+        gap: 20px;
+      }
+    }
+
+    &-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+
+      h3 {
+        width: 110px;
+        color: $primary-600;
       }
 
-      .photo {
-        flex-shrink: 0;
-        width: 40mm;
-        height: 40mm;
-        border: 1px solid $border;
+      p {
+        font-size: 16px;
+        line-height: 25px;
+        font-weight: 400;
+        letter-spacing: -0.02rem;
+      }
+
+      .title-group {
+        &-ko {
+          font-size: 16px;
+          font-weight: 600;
+          line-height: 25px;
+          letter-spacing: -0.02rem;
+        }
+
+        &-en {
+          margin-top: 5px;
+          font-size: 14px;
+          font-weight: 500;
+          line-height: 140%;
+          letter-spacing: -0.02rem;
+          color: $gray-500;
+        }
+      }
+    }
+
+    &.additional,
+    &.guarentee,
+    &.insurance,
+    &.invoice,
+    &.receipt {
+      flex-direction: column;
+      flex: 1;
+      padding: 28px 0;
+
+      h3 {
+        color: $secondary-700;
+      }
+
+      .fullimg {
+        margin-top: 18px;
+        flex: 1;
+        background-color: $gray-100;
 
         > img {
-          width: 100%;
-          height: 100%;
           object-fit: contain;
         }
       }
     }
 
-    .list {
+    &.video {
       display: flex;
+      flex-wrap: nowrap;
+      gap: 20px;
+      padding: 28px 0;
+
+      h3 {
+        color: $secondary-700;
+      }
+    }
+
+    &.etc {
       flex-direction: column;
-      gap: 2mm;
-      list-style: none;
+      flex: 1;
+      padding: 28px 0;
+      gap: 20px;
 
-      &-item {
+      .item {
         display: flex;
-        gap: 8mm;
+        gap: 22px;
 
-        .year {
-          display: flex;
-          justify-content: space-between;
-          width: 20mm;
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
 
-          > span {
-            width: 8mm;
-          }
+        h3 {
+          width: 134px;
+          color: $secondary-700;
         }
 
-        a {
-          display: flex;
-          align-items: center;
-          justify-content: flex-start;
-          gap: 1mm;
+        p {
+          font-size: 16px;
+          font-weight: 400;
+          line-height: 25px;
+          letter-spacing: -0.02rem;
+        }
+      }
+    }
 
-          > svg {
-            width: 4mm;
-            height: 4mm;
+    a {
+      gap: 6px;
+    }
+  }
+
+  .artist {
+    margin: 28px 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: space-between;
+
+    &-group {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 0;
+
+      &:first-child {
+        padding-top: 0;
+      }
+      &:last-child {
+        padding-bottom: 0;
+      }
+
+      &:not(:last-child) {
+        border-bottom: 1px solid $primary-200;
+      }
+    }
+
+    &-info {
+      width: 100%;
+      display: flex;
+      gap: 20px;
+
+      h3 {
+        width: 120px;
+      }
+
+      &-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .names {
+        .name {
+          font-size: 16px;
+          font-weight: 600;
+          line-height: 25px;
+          letter-spacing: -0.02rem;
+
+          &-etc {
+            margin-top: 5px;
+            font-size: 14px;
+            line-height: 140%;
+            font-weight: 500;
+            letter-spacing: -0.02rem;
+            color: $gray-500;
           }
         }
       }
 
-      .video {
+      .birth-death,
+      .nationality {
+        font-size: 16px;
+        line-height: 140%;
+        letter-spacing: -0.02rem;
+      }
+
+      .birth-death {
         display: flex;
+        gap: 6px;
+
+        &-label {
+        }
+      }
+
+      .exhibition {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        &-wrap {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+
+        &-title {
+          font-size: 18px;
+          line-height: 25px;
+          letter-spacing: -0.02rem;
+          font-family: var(--font-songmyung);
+        }
+      }
+    }
+
+    &-photo {
+      flex-shrink: 0;
+      width: 150px;
+      height: 150px;
+      // width: 40mm;
+      // height: 40mm;
+      background-color: $gray-100;
+
+      > img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
       }
     }
   }
 
-  h1 {
-    margin-bottom: 6mm;
-    padding-bottom: 4mm;
-    border-bottom: 1mm solid #eee;
-    font-size: 21pt;
-    color: #888;
-    font-family: var(--font-songmyung), var(--font-pretendard), Arial,
-      "Apple SD Gothic Neo", sans-serif;
-  }
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 
-  h2 {
-    font-size: 16pt;
-  }
-
-  h3 {
-    flex-shrink: 0;
-    width: 40mm;
-    font-size: 10pt;
+    font-size: 16px;
     font-weight: 400;
-    color: #28678f;
+    line-height: 25px;
+    letter-spacing: -0.02rem;
+    color: $gray-900;
+
+    &-item {
+      display: flex;
+      gap: 10px;
+    }
+
+    a {
+      gap: 10px;
+    }
   }
 
   a {
+    display: flex;
+    color: $gray-900;
     &:hover {
-      opacity: 0.7;
+      color: $gray-300;
+    }
+  }
+
+  .linkIcon {
+    color: inherit;
+    flex-shrink: 0;
+  }
+
+  .year {
+    display: flex;
+    gap: 2px;
+
+    &-item {
+      width: 42px;
+    }
+
+    &-center {
+      width: 14px;
     }
   }
 }

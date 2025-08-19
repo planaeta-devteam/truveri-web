@@ -1,4 +1,4 @@
-import { CheckedData, ECHO_NAME } from "@/types/shareCard";
+import { BasicData, ECHO_NAME } from "@/types/shareCard";
 import S from "./page.module.scss";
 import sizeOf from "image-size";
 import { TruveriLogo } from "@icons/index";
@@ -9,7 +9,7 @@ type Params = Promise<{ id: string }>;
 const Label = async ({ params }: { params: Params }) => {
   const { id } = await params;
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}/v1/digital-card/${id}/checked-data?type=CARD`,
+    `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}/v1/html-to-pdf/${id}/basic`,
     {
       cache: "no-store",
       // next: { revalidate: 60 }, // ISR 사용 시 (선택)
@@ -20,16 +20,14 @@ const Label = async ({ params }: { params: Params }) => {
     throw new Error("정보를 가져올 수 없습니다.");
   }
 
-  const data = (await res.json()) as CheckedData;
-
-  console.log("---data", data);
+  const data = (await res.json()) as BasicData;
 
   if (!Object.keys(data).length) {
     // 작품소개서 생성 전
     throw new Error("정보를 가져올 수 없습니다.");
   }
 
-  const thumbnailUrl = data.thumbnailImage.thumbnailImageUrl;
+  const thumbnailUrl = data.thumbnailImageUrl;
   let rotate = false;
 
   const imgRes = await fetch(thumbnailUrl);
@@ -42,8 +40,7 @@ const Label = async ({ params }: { params: Params }) => {
     }
   }
 
-  const artist = data.artist?.[0];
-  const artType = data.artType ? ECHO_NAME[data.artType] : "";
+  const artType = ECHO_NAME[data.echoName];
 
   return (
     <div className={`${S["container"]} screenshot-component`}>
@@ -61,22 +58,22 @@ const Label = async ({ params }: { params: Params }) => {
           <div className={S["item"]}>
             <span className={S["label"]}>Title</span>
             <div className={S["info"]}>
-              <p className={S["info-main"]}>{data.title?.title}</p>
-              <p className={S["info-sub"]}>{data.title?.titleEn}</p>
+              <p className={S["info-main"]}>{data.title}</p>
+              <p className={S["info-sub"]}>{data?.titleEn}</p>
             </div>
           </div>
           <div className={S["item"]}>
             <span className={S["label"]}>Artist</span>
             <div className={S["info"]}>
-              <p className={S["info-main"]}>{artist?.name}</p>
-              <p className={S["info-sub"]}>{artist?.nameEn}</p>
+              <p className={S["info-main"]}>{data.artistName}</p>
+              <p className={S["info-sub"]}>{data?.artistNameEn}</p>
             </div>
           </div>
           <div className={S["item"]}>
             <span className={S["label"]}>Date of Birth</span>
             <div className={S["info"]}>
               <p className={S["info-main"]}>
-                {artist?.birthDate}~{artist?.deathDate}
+                {data.birthDate}~{data.deathDate}
               </p>
             </div>
           </div>
@@ -89,13 +86,13 @@ const Label = async ({ params }: { params: Params }) => {
           <div className={S["item"]}>
             <span className={S["label"]}>Materials</span>
             <div className={S["info"]}>
-              <p className={S["info-main"]}>{data?.material}</p>
+              <p className={S["info-main"]}>{data.material}</p>
             </div>
           </div>
           <div className={S["item"]}>
             <span className={S["label"]}>Size</span>
             <div className={S["info"]}>
-              <p className={S["info-main"]}>{setArtworkSize(data?.size)}</p>
+              <p className={S["info-main"]}>{setArtworkSize(data.size)}</p>
             </div>
           </div>
           <div className={S["item"]}>
@@ -105,7 +102,7 @@ const Label = async ({ params }: { params: Params }) => {
             </div>
           </div>
         </div>
-        <TruveriLogo />
+        <TruveriLogo height={40} />
       </div>
     </div>
   );

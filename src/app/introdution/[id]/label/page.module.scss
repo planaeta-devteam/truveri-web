@@ -1,5 +1,5 @@
-$--w: 342px;
-$--h: 538px;
+$--w: 750px;
+$--h: 1050px;
 
 .container {
   max-width: max-content;
@@ -36,9 +36,7 @@ $--h: 538px;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    width: 342px;
-    height: 538px;
-    padding: 24px 24px 28px;
+    padding: 45px 45px 50px;
     background: url("/assets/images/digitalcard_bg.png") center center / cover
       no-repeat;
 
@@ -49,14 +47,15 @@ $--h: 538px;
       > .item {
         display: flex;
         padding: 10px 0;
-        gap: 12px;
+        gap: 30px;
 
         .label {
           flex-shrink: 0;
-          width: 100px;
+          width: 226px;
+          font-size: 40px;
+          font-weight: 400;
           color: #92ffce;
-          font-family: var(--font-songmyung), var(--font-pretendard), Arial,
-            "Apple SD Gothic Neo", sans-serif;
+          font-family: var(--font-songmyung);
         }
 
         .info {
@@ -64,6 +63,7 @@ $--h: 538px;
           flex-direction: column;
           gap: 4px;
           color: #ffffff;
+          font-size: 35px;
           font-weight: 500;
           line-height: 140%;
           letter-spacing: -0.02rem;

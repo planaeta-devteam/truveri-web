@@ -45,11 +45,11 @@ export type ArtistRangeJsonType = {
   title: string;
 }[];
 
-type SizeType = {
-  width: number | null;
-  height: number | null;
-  depth: number | null;
-  etc: string | null;
+export type SizeType = {
+  width?: number | null;
+  height?: number | null;
+  depth?: number | null;
+  etc?: string | null;
 };
 
 type ThumbnailImageType = {
@@ -100,4 +100,19 @@ export interface CheckedData {
   artWorkVideo?: ArtWorkVideoType;
   remarkText: string;
   remark?: RemarkType;
+  noteText: string;
+}
+
+export interface BasicData {
+  title: string;
+  titleEn?: string;
+  productionYear: string;
+  material: string;
+  size: SizeType;
+  echoName: ArtType;
+  artistName: string;
+  artistNameEn?: string;
+  birthDate: string;
+  deathDate: string;
+  thumbnailImageUrl: string;
 }

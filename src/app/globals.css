@@ -1,3 +1,8 @@
+:root {
+  --font-songmyung: var(--font-songmyung), var(--font-pretendard), Arial,
+    "Apple SD Gothic Neo", sans-serif;
+}
+
 /* ∞∞ global ∞∞ */
 * {
   position: relative;
@@ -17,6 +22,7 @@ body {
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
+  color: #000;
   margin: 0;
   padding: 0;
 }
@@ -278,4 +284,9 @@ progress {
   -webkit-align-items: center;
   -ms-flex-align: center;
   align-items: center;
+}
+
+ul,
+li {
+  list-style: none;
 }

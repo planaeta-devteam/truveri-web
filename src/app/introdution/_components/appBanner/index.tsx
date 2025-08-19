@@ -6,7 +6,10 @@ import { LogoIcon } from "public/assets/images";
 import { usePlatform } from "@/hooks/usePlatform";
 import { openApp } from "@/utils/deepLink";
 
-const AppBanner = () => {
+interface Props {
+  id: string;
+}
+const AppBanner = ({ id }: Props) => {
   const platform = usePlatform();
   if (platform?.device === "DESKTOP") return null;
 
@@ -19,11 +22,11 @@ const AppBanner = () => {
       <button
         onClick={() =>
           openApp({
-            iosScheme: "myapp://product/285",
+            iosScheme: `myapp://product/${id}`,
             iosStore: "https://apps.apple.com/app/truveri/id6746403031",
-            androidScheme: "truveri://",
+            androidScheme: `planeta://detail?cardId=${id}`,
             androidPackage: "com.planaeta.truveri",
-            androidStore: "market://details?id=com.planaeta.truveri",
+            androidStore: `https://play.google.com/store/apps/details?id=com.planaeta.truveri&referrer=cardId%3D${id}`,
           })
         }
       >

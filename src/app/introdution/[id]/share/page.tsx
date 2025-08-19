@@ -26,8 +26,6 @@ export default async function Share({ params }: { params: Params }) {
     }
   );
 
-  console.log("--pdfFileRes ::", pdfFileRes);
-
   if (!infoDataRes.ok || !pdfFileRes.ok) {
     throw new Error("정보를 가져올 수 없습니다.");
   }
@@ -56,7 +54,7 @@ export default async function Share({ params }: { params: Params }) {
 
   return (
     <div className={S["container"]}>
-      <AppBanner />
+      <AppBanner id={id} />
       <div className={S["content"]}>
         <div className={S["card"]}>
           <PdfPreviewWrapper fileUrl={introdutionPdf.url} />
