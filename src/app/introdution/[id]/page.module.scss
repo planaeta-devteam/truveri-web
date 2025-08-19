@@ -1,160 +1,18 @@
-.container {
+.info {
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  width: 793px;
-  height: 1122px;
-  padding: 40px 42px 23px;
 
-  .pageHeader {
-    display: flex;
-    align-items: center;
-    margin-bottom: 6px;
+  &.artwork {
+    flex-direction: column;
 
-    h1 {
-      width: 100%;
-      font-size: 34px;
-      font-weight: 400;
-      line-height: 140%;
-      letter-spacing: -0.02rem;
-      color: $primary-900;
-      font-family: var(--font-songmyung);
-    }
+    .top {
+      padding: 28px 41px;
+      border-bottom: 2px solid $primary-200;
 
-    span {
-      font-size: 34px;
-      font-weight: 400;
-      line-height: 140%;
-      letter-spacing: -0.02rem;
-      color: $gray-200;
-    }
-  }
-
-  .line {
-    height: 6px;
-    background: linear-gradient(90deg, #0b318f 0%, #66bf97 50%, #0b318f 100%);
-  }
-
-  .content {
-    display: flex;
-    flex: 1;
-
-    h2 {
-      font-size: 16pt;
-    }
-
-    h3 {
-      flex-shrink: 0;
-      font-size: 18px;
-      font-weight: 400;
-      line-height: 140%;
-      letter-spacing: -0.02rem;
-      font-family: var(--font-songmyung);
-      color: $primary-600;
-    }
-  }
-
-  .footer {
-    height: 52px;
-
-    &-logo {
-      margin-top: 22px;
-      text-align: center;
-    }
-
-    &-txt {
-      margin-top: 13px;
-      font-size: 10px;
-      font-weight: 400;
-      line-height: 130%;
-      letter-spacing: -0.02rem;
-      color: $gray-200;
-    }
-  }
-
-  .info {
-    width: 100%;
-    display: flex;
-
-    &.artwork {
-      flex-direction: column;
-
-      .top {
-        padding: 28px 41px;
-        border-bottom: 2px solid $primary-200;
-
-        .thumbnailImage {
-          position: relative;
-          width: 100%;
-          height: 552px;
-          background-color: $gray-100;
-
-          > img {
-            object-fit: contain;
-          }
-        }
-      }
-
-      .bottom {
-        margin-top: 28px;
-        margin-bottom: 28px;
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-      }
-    }
-
-    &-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 20px;
-
-      h3 {
-        width: 110px;
-        color: $primary-600;
-      }
-
-      p {
-        font-size: 16px;
-        line-height: 25px;
-        font-weight: 400;
-        letter-spacing: -0.02rem;
-      }
-
-      .title-group {
-        &-ko {
-          font-size: 16px;
-          font-weight: 600;
-          line-height: 25px;
-          letter-spacing: -0.02rem;
-        }
-
-        &-en {
-          margin-top: 5px;
-          font-size: 14px;
-          font-weight: 500;
-          line-height: 140%;
-          letter-spacing: -0.02rem;
-          color: $gray-500;
-        }
-      }
-    }
-
-    &.additional,
-    &.guarentee,
-    &.insurance,
-    &.invoice,
-    &.receipt {
-      flex-direction: column;
-      flex: 1;
-      padding: 28px 0;
-
-      h3 {
-        color: $secondary-700;
-      }
-
-      .fullimg {
-        margin-top: 18px;
-        flex: 1;
+      .thumbnailImage {
+        position: relative;
+        width: 100%;
+        height: 552px;
         background-color: $gray-100;
 
         > img {
@@ -163,204 +21,264 @@
       }
     }
 
-    &.video {
+    .bottom {
+      margin-top: 28px;
+      margin-bottom: 28px;
       display: flex;
-      flex-wrap: nowrap;
-      gap: 20px;
-      padding: 28px 0;
-
-      h3 {
-        color: $secondary-700;
-      }
-    }
-
-    &.etc {
       flex-direction: column;
-      flex: 1;
-      padding: 28px 0;
       gap: 20px;
-
-      .item {
-        display: flex;
-        gap: 22px;
-
-        display: flex;
-        align-items: flex-start;
-        gap: 20px;
-
-        h3 {
-          width: 134px;
-          color: $secondary-700;
-        }
-
-        p {
-          font-size: 16px;
-          font-weight: 400;
-          line-height: 25px;
-          letter-spacing: -0.02rem;
-        }
-      }
-    }
-
-    a {
-      gap: 6px;
     }
   }
 
-  .artist {
-    margin: 28px 0;
-    width: 100%;
+  &-row {
     display: flex;
-    flex-direction: column;
-    align-items: space-between;
+    align-items: flex-start;
+    gap: 20px;
 
-    &-group {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      padding: 20px 0;
-
-      &:first-child {
-        padding-top: 0;
-      }
-      &:last-child {
-        padding-bottom: 0;
-      }
-
-      &:not(:last-child) {
-        border-bottom: 1px solid $primary-200;
-      }
+    h3 {
+      width: 110px;
+      color: $primary-600;
     }
 
-    &-info {
-      width: 100%;
-      display: flex;
-      gap: 20px;
+    p {
+      font-size: 16px;
+      line-height: 25px;
+      font-weight: 400;
+      letter-spacing: -0.02rem;
+    }
 
-      h3 {
-        width: 120px;
-      }
-
-      &-wrap {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-      }
-
-      .names {
-        .name {
-          font-size: 16px;
-          font-weight: 600;
-          line-height: 25px;
-          letter-spacing: -0.02rem;
-
-          &-etc {
-            margin-top: 5px;
-            font-size: 14px;
-            line-height: 140%;
-            font-weight: 500;
-            letter-spacing: -0.02rem;
-            color: $gray-500;
-          }
-        }
-      }
-
-      .birth-death,
-      .nationality {
+    .title-group {
+      &-ko {
         font-size: 16px;
-        line-height: 140%;
+        font-weight: 600;
+        line-height: 25px;
         letter-spacing: -0.02rem;
       }
 
-      .birth-death {
-        display: flex;
-        gap: 6px;
-
-        &-label {
-        }
-      }
-
-      .exhibition {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-
-        &-wrap {
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
-        }
-
-        &-title {
-          font-size: 18px;
-          line-height: 25px;
-          letter-spacing: -0.02rem;
-          font-family: var(--font-songmyung);
-        }
+      &-en {
+        margin-top: 5px;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 140%;
+        letter-spacing: -0.02rem;
+        color: $gray-500;
       }
     }
+  }
 
-    &-photo {
-      flex-shrink: 0;
-      width: 150px;
-      height: 150px;
-      // width: 40mm;
-      // height: 40mm;
+  &.additional,
+  &.guarentee,
+  &.insurance,
+  &.invoice,
+  &.receipt {
+    flex-direction: column;
+    flex: 1;
+    padding: 28px 0;
+
+    h3 {
+      color: $secondary-700;
+    }
+
+    .fullimg {
+      margin-top: 18px;
+      flex: 1;
       background-color: $gray-100;
 
       > img {
-        width: 100%;
-        height: 100%;
         object-fit: contain;
       }
     }
   }
 
-  .list {
+  &.video {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
+    flex-wrap: nowrap;
+    gap: 20px;
+    padding: 28px 0;
 
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 25px;
-    letter-spacing: -0.02rem;
-    color: $gray-900;
-
-    &-item {
-      display: flex;
-      gap: 10px;
+    h3 {
+      color: $secondary-700;
     }
+  }
 
-    a {
-      gap: 10px;
+  &.etc {
+    flex-direction: column;
+    flex: 1;
+    padding: 28px 0;
+    gap: 20px;
+
+    .item {
+      display: flex;
+      gap: 22px;
+
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+
+      h3 {
+        width: 134px;
+        color: $secondary-700;
+      }
+
+      p {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 25px;
+        letter-spacing: -0.02rem;
+      }
     }
   }
 
   a {
+    gap: 6px;
+  }
+}
+
+.artist {
+  margin: 28px 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: space-between;
+
+  &-group {
+    width: 100%;
     display: flex;
-    color: $gray-900;
-    &:hover {
-      color: $gray-300;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+
+    &:first-child {
+      padding-top: 0;
+    }
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    &:not(:last-child) {
+      border-bottom: 1px solid $primary-200;
     }
   }
 
-  .linkIcon {
-    color: inherit;
+  &-info {
+    width: 100%;
+    display: flex;
+    gap: 20px;
+
+    h3 {
+      width: 120px;
+    }
+
+    &-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .names {
+      .name {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 25px;
+        letter-spacing: -0.02rem;
+
+        &-etc {
+          margin-top: 5px;
+          font-size: 14px;
+          line-height: 140%;
+          font-weight: 500;
+          letter-spacing: -0.02rem;
+          color: $gray-500;
+        }
+      }
+    }
+
+    .birth-death,
+    .nationality {
+      font-size: 16px;
+      line-height: 140%;
+      letter-spacing: -0.02rem;
+    }
+
+    .birth-death {
+      display: flex;
+      gap: 6px;
+
+      &-label {
+      }
+    }
+
+    .exhibition {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+
+      &-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      &-title {
+        font-size: 18px;
+        line-height: 25px;
+        letter-spacing: -0.02rem;
+        font-family: var(--font-songmyung);
+      }
+    }
+  }
+
+  &-photo {
     flex-shrink: 0;
+    width: 150px;
+    height: 150px;
+    // width: 40mm;
+    // height: 40mm;
+    background-color: $gray-100;
+
+    > img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25px;
+  letter-spacing: -0.02rem;
+  color: $gray-900;
+
+  &-item {
+    display: flex;
+    gap: 10px;
   }
 
-  .year {
-    display: flex;
-    gap: 2px;
+  a {
+    gap: 10px;
+  }
+}
 
-    &-item {
-      width: 42px;
-    }
+.linkIcon {
+  color: inherit;
+  flex-shrink: 0;
+}
 
-    &-center {
-      width: 14px;
-    }
+.year {
+  display: flex;
+  gap: 2px;
+
+  &-item {
+    width: 42px;
+  }
+
+  &-center {
+    width: 14px;
   }
 }

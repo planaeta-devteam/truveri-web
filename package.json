@@ -12,7 +12,6 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "capture-website": "^4.2.0",
     "image-size": "^2.0.2",
     "next": "^15.4.5",
     "qrcode.react": "^4.2.0",

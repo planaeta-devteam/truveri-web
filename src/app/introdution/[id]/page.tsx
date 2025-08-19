@@ -10,6 +10,7 @@ import {
 import { FooterLogo, LinkIcon, SimpleLogo } from "@icons/index";
 import { setArtworkSize } from "@/utils/digitalcard";
 import { PropsWithChildren } from "react";
+import PageHeader from "../_components/pageHeader";
 
 type Params = Promise<{ id: string }>;
 
@@ -116,15 +117,17 @@ export default async function Introdution({ params }: { params: Params }) {
   const artWorkAdditionalBeforeNum = 1;
   const artWorkVideoBeforeNum =
     artWorkAdditionalBeforeNum + (additional?.length || 0);
-  const artWorkGuarenteeBeforeNum = artWorkVideoBeforeNum + 1;
+  const artWorkGuarenteeBeforeNum =
+    artWorkVideoBeforeNum + (artWorkVideo ? 1 : 0);
   const artWorkInsuranceBeforeNum =
     artWorkGuarenteeBeforeNum + (guarentee?.length || 0);
   const artWorkInvoiceBeforeNum =
     artWorkInsuranceBeforeNum + (insurance?.length || 0);
-  const artWorkReceiptBeforeNum = artWorkInvoiceBeforeNum + 1;
+  const artWorkReceiptBeforeNum = artWorkInvoiceBeforeNum + (invoice ? 1 : 0);
   const artWorkLocationBeforeNum =
     artWorkReceiptBeforeNum + (receipt?.length || 0);
-  const artistBeforeNum = artWorkLocationBeforeNum + 1;
+  const artistBeforeNum =
+    artWorkLocationBeforeNum + (remarkText || noteText ? 1 : 0);
 
   return (
     <>
@@ -203,24 +206,30 @@ export default async function Introdution({ params }: { params: Params }) {
         </PageHeader>
       ))}
 
-      <PageHeader
-        text="Artwork Information"
-        pageCount={artWorkVideoBeforeNum + 1}
-      >
-        <div className={`${S["info"]} ${S["video"]}`}>
-          <h3>Artwork Video</h3>
-          <div className={S["list"]}>
-            {artWorkVideo?.map((url, i) => (
-              <div className={S["list-item"]} key={url + i}>
-                <a href={url} target="_blanck">
-                  <LinkIcon className={S["linkIcon"]} width={25} height={25} />
-                  {url}
-                </a>
-              </div>
-            ))}
+      {artWorkVideo && (
+        <PageHeader
+          text="Artwork Information"
+          pageCount={artWorkVideoBeforeNum + 1}
+        >
+          <div className={`${S["info"]} ${S["video"]}`}>
+            <h3>Artwork Video</h3>
+            <div className={S["list"]}>
+              {artWorkVideo?.map((url, i) => (
+                <div className={S["list-item"]} key={url + i}>
+                  <a href={url} target="_blanck">
+                    <LinkIcon
+                      className={S["linkIcon"]}
+                      width={25}
+                      height={25}
+                    />
+                    {url}
+                  </a>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </PageHeader>
+        </PageHeader>
+      )}
 
       {guarentee?.map(({ name, url }, index) => (
         <PageHeader
@@ -289,21 +298,23 @@ export default async function Introdution({ params }: { params: Params }) {
           </div>
         </PageHeader>
       ))}
-      <PageHeader
-        text="Artwork Information"
-        pageCount={artWorkLocationBeforeNum + 1}
-      >
-        <div className={`${S["info"]} ${S["etc"]}`}>
-          <div className={S["item"]}>
-            <h3>Artwork Location</h3>
-            <p>{remarkText}</p>
+      {(remarkText || noteText) && (
+        <PageHeader
+          text="Artwork Information"
+          pageCount={artWorkLocationBeforeNum + 1}
+        >
+          <div className={`${S["info"]} ${S["etc"]}`}>
+            <div className={S["item"]}>
+              <h3>Artwork Location</h3>
+              <p>{remarkText}</p>
+            </div>
+            <div className={S["item"]}>
+              <h3>Note</h3>
+              <p>{noteText}</p>
+            </div>
           </div>
-          <div className={S["item"]}>
-            <h3>Note</h3>
-            <p>{noteText}</p>
-          </div>
-        </div>
-      </PageHeader>
+        </PageHeader>
+      )}
 
       {artist?.map((artist, index) => {
         const youtubeUrl = setJsonList(artist.youtubeUrl) as ArtistLinkJsonType;
@@ -325,6 +336,7 @@ export default async function Introdution({ params }: { params: Params }) {
             key={artist.name + index}
             logo
             pageCount={artistBeforeNum + (index + 1)}
+            noHeight
           >
             <div className={S["artist"]}>
               <div className={S["artist-group"]}>
@@ -433,7 +445,6 @@ export default async function Introdution({ params }: { params: Params }) {
                   </div>
                 </div>
               </ArtistGroup>
-
               <ArtistGroup text="Awards, Grants & Fellowship">
                 {awards ? (
                   <ul className={S["list"]}>
@@ -500,47 +511,6 @@ export default async function Introdution({ params }: { params: Params }) {
     </>
   );
 }
-
-interface HeaderProps extends PropsWithChildren {
-  text: string;
-  logo?: boolean;
-  pageCount: number;
-}
-const PageHeader = ({
-  text,
-  children,
-  logo = false,
-  pageCount,
-}: HeaderProps) => {
-  return (
-    <div className={S["container"]}>
-      <div className={S["pageHeader"]}>
-        <h1>{text}</h1>
-        <span>{String(pageCount).padStart(2, "0")}</span>
-        {/* <SimpleLogo /> */}
-      </div>
-      <div className={S["line"]} />
-      <div className={S["content"]}>{children}</div>
-      <div className={S["line"]} />
-      <div className={S["footer"]}>
-        {logo ? (
-          <div className={S["footer-logo"]}>
-            <FooterLogo height={20} />
-          </div>
-        ) : (
-          <p className={S["footer-txt"]}>
-            This material has been reproduced and communicated to you by or on
-            behalf of the Di Digital Card holder in accordance with section 113p
-            of the Copyright Act 1968 (Act). The material in this communication
-            may be subject to copyright under the Act. Any further reproduction
-            or communication of this material by you may be subject of copyright
-            protection under the Act © 2025 Planaeta
-          </p>
-        )}
-      </div>
-    </div>
-  );
-};
 
 interface ArtistGroupProps extends PropsWithChildren {
   text: string;
