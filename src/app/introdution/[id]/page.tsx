@@ -10,7 +10,7 @@ import {
 import { FooterLogo, LinkIcon, SimpleLogo } from "@icons/index";
 import { setArtworkSize } from "@/utils/digitalcard";
 import { PropsWithChildren } from "react";
-import PageHeader from "../_components/pageHeader";
+import PageWrap from "../_components/pageWrap";
 
 type Params = Promise<{ id: string }>;
 
@@ -130,7 +130,7 @@ export default async function Introdution({ params }: { params: Params }) {
 
   return (
     <>
-      <PageHeader text="Artwork Information" pageCount={1} footer="LOGO">
+      <PageWrap text="Artwork Information" pageCount={1} footer="LOGO">
         <div className={`${S["info"]} ${S["artwork"]}`}>
           <div className={S["top"]}>
             <div className={S["thumbnailImage"]}>
@@ -187,12 +187,13 @@ export default async function Introdution({ params }: { params: Params }) {
             )}
           </div>
         </div>
-      </PageHeader>
+      </PageWrap>
       {additional?.map(({ name, url }, index) => (
-        <PageHeader
+        <PageWrap
           text="Artwork Information"
           pageCount={artWorkAdditionalBeforeNum + (index + 1)}
           key={name + index}
+          footer="TXT"
         >
           <div className={`${S["info"]} ${S["additional"]}`}>
             <h3>Artwork Image (additional)</h3>
@@ -202,13 +203,14 @@ export default async function Introdution({ params }: { params: Params }) {
               </div>
             )}
           </div>
-        </PageHeader>
+        </PageWrap>
       ))}
 
       {artWorkVideo && (
-        <PageHeader
+        <PageWrap
           text="Artwork Information"
           pageCount={artWorkVideoBeforeNum + 1}
+          footer="TXT"
         >
           <div className={`${S["info"]} ${S["video"]}`}>
             <h3>Artwork Video</h3>
@@ -227,14 +229,15 @@ export default async function Introdution({ params }: { params: Params }) {
               ))}
             </div>
           </div>
-        </PageHeader>
+        </PageWrap>
       )}
 
       {guarentee?.map(({ name, url }, index) => (
-        <PageHeader
+        <PageWrap
           text="Artwork Information"
           pageCount={artWorkGuarenteeBeforeNum + (index + 1)}
           key={name + index}
+          footer="TXT"
         >
           <div className={`${S["info"]} ${S["guarentee"]}`}>
             <h3>Authenticity Guarantee</h3>
@@ -244,13 +247,14 @@ export default async function Introdution({ params }: { params: Params }) {
               </div>
             )}
           </div>
-        </PageHeader>
+        </PageWrap>
       ))}
       {insurance?.map(({ name, url }, index) => (
-        <PageHeader
+        <PageWrap
           text="Artwork Information"
           pageCount={artWorkInsuranceBeforeNum + (index + 1)}
           key={name + index}
+          footer="TXT"
         >
           <div className={`${S["info"]} ${S["insurance"]}`}>
             <h3>Artwork Insurance</h3>
@@ -260,12 +264,13 @@ export default async function Introdution({ params }: { params: Params }) {
               </div>
             )}
           </div>
-        </PageHeader>
+        </PageWrap>
       ))}
       {invoice && (
-        <PageHeader
+        <PageWrap
           text="Artwork Information"
           pageCount={artWorkInvoiceBeforeNum + 1}
+          footer="TXT"
         >
           <div className={`${S["info"]} ${S["invoice"]}`}>
             <h3>Artwork Invoice</h3>
@@ -279,13 +284,14 @@ export default async function Introdution({ params }: { params: Params }) {
               />
             </div>
           </div>
-        </PageHeader>
+        </PageWrap>
       )}
       {receipt?.map(({ name, url }, index) => (
-        <PageHeader
+        <PageWrap
           text="Artwork Information"
           pageCount={artWorkReceiptBeforeNum + (index + 1)}
           key={name + index}
+          footer="TXT"
         >
           <div className={`${S["info"]} ${S["receipt"]}`}>
             <h3>Artwork Receipt</h3>
@@ -295,12 +301,13 @@ export default async function Introdution({ params }: { params: Params }) {
               </div>
             )}
           </div>
-        </PageHeader>
+        </PageWrap>
       ))}
       {(remarkText || noteText) && (
-        <PageHeader
+        <PageWrap
           text="Artwork Information"
           pageCount={artWorkLocationBeforeNum + 1}
+          footer="TXT"
         >
           <div className={`${S["info"]} ${S["etc"]}`}>
             <div className={S["item"]}>
@@ -312,7 +319,7 @@ export default async function Introdution({ params }: { params: Params }) {
               <p>{noteText}</p>
             </div>
           </div>
-        </PageHeader>
+        </PageWrap>
       )}
 
       {artist?.map((item, index) => {
@@ -330,7 +337,7 @@ export default async function Introdution({ params }: { params: Params }) {
           item.selectedExhibitions
         ) as ArtistSimpleJsonType;
         return (
-          <PageHeader
+          <PageWrap
             text={`Artist Information`}
             key={item.name + index}
             footer={index === artist.length - 1 ? "LOGO" : undefined}
@@ -502,7 +509,7 @@ export default async function Introdution({ params }: { params: Params }) {
                 )}
               </ArtistGroup>
             </div>
-          </PageHeader>
+          </PageWrap>
         );
       })}
     </>

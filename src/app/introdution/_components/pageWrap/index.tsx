@@ -11,7 +11,7 @@ interface HeaderProps extends PropsWithChildren {
   pageCount?: number;
   noHeight?: boolean;
 }
-const PageHeader = ({
+const PageWrap = ({
   text,
   children,
   noHeader,
@@ -59,4 +59,4 @@ const PageHeader = ({
   );
 };
 
-export default PageHeader;
+export default PageWrap;
