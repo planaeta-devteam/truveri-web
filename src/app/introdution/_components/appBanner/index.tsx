@@ -5,6 +5,7 @@ import S from "./styles.module.scss";
 import { LogoIcon } from "public/assets/images";
 import { usePlatform } from "@/hooks/usePlatform";
 import { openApp } from "@/utils/deepLink";
+import { APPLINK } from "@/const/appLink";
 
 interface Props {
   id: string;
@@ -22,11 +23,11 @@ const AppBanner = ({ id }: Props) => {
       <button
         onClick={() =>
           openApp({
-            iosScheme: `myapp://product/${id}`,
-            iosStore: "https://apps.apple.com/app/truveri/id6746403031",
-            androidScheme: `planeta://cardView?cardId={cardId}`,
-            androidPackage: "com.planaeta.truveri",
-            androidStore: `https://play.google.com/store/apps/details?id=com.planaeta.truveri&referrer=cardId%3D${id}`,
+            iosScheme: `${APPLINK.IOS.scheme}product/${id}`,
+            iosStore: APPLINK.IOS.store,
+            androidScheme: `${APPLINK.AOS.scheme}cardView?cardId=${id}`,
+            androidStore: `${APPLINK.AOS.store}&referrer=cardId%3D${id}`,
+            androidPackage: APPLINK.AOS.store.split("id=")[1],
           })
         }
       >

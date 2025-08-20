@@ -18,7 +18,7 @@ const AppQr = () => {
           height={QR_SIZE}
           bgColor="#001a2b"
           fgColor="#ffffff"
-          value={APPLINK.ios.store}
+          value={APPLINK.IOS.store}
         />
         <p>IOS 앱다운</p>
       </div>
@@ -28,7 +28,7 @@ const AppQr = () => {
           height={QR_SIZE}
           bgColor="#001a2b"
           fgColor="#ffffff"
-          value={APPLINK.aos.store}
+          value={APPLINK.AOS.store}
         />
         <p>AOS 앱다운</p>
       </div>

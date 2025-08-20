@@ -13,6 +13,8 @@ interface Props {
   fileUrl: string;
 }
 
+const MAX_WIDTH = 420;
+
 const PdfPreview = ({ fileUrl }: Props) => {
   const [width, setWidth] = useState(0);
   const [numPages, setNumPages] = useState(0);
@@ -25,7 +27,9 @@ const PdfPreview = ({ fileUrl }: Props) => {
 
   useEffect(() => {
     const handleResize = () => {
-      setWidth(window.innerWidth - (33 + 20) * 2); // 화면 가로의 80%
+      const maxWidth =
+        window.innerWidth > MAX_WIDTH ? MAX_WIDTH : window.innerWidth;
+      setWidth(maxWidth - (33 + 20) * 2); // 화면 가로의 80%
     };
 
     handleResize(); // 최초 1회 실행
