@@ -7,9 +7,10 @@
   color: $gray-500;
 
   > button {
-    &:hover {
-      color: $primary-600;
-    }
+    // &:hover,
+    // &:active {
+    //   color: $primary-600;
+    // }
     &:disabled {
       color: $gray-200;
     }

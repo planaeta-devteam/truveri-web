@@ -6,6 +6,7 @@ export const fileDownload = async (url: string, fileName = "작품소개서") =>
   const a = document.createElement("a");
   a.href = blobUrl;
   a.download = `${fileName}.pdf`;
+  a.setAttribute("target", "_blank");
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
