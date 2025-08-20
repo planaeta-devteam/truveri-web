@@ -41,10 +41,22 @@ const DownloadBtn = ({ fileUrl }: { fileUrl: string }) => {
     }
   };
   return (
-    <button className={S["btn"]} onClick={() => handleDownload(fileUrl)}>
-      <span>작품소개서 PDF 다운로드</span>
-      <DownloadIcon width={20} height={20} />
-    </button>
+    <>
+      <button className={S["btn"]} onClick={() => fileDownload(fileUrl)}>
+        <span>작품소개서 PDF 다운로드 atag</span>
+        <DownloadIcon width={20} height={20} />
+      </button>
+      <button className={S["btn"]} onClick={() => handleDownload(fileUrl)}>
+        <span>작품소개서 PDF 다운로드 route</span>
+        <DownloadIcon width={20} height={20} />
+      </button>
+      <a href="https://www.naver.com/" target="_self">
+        네이버 self
+      </a>
+      <a href="https://www.naver.com/" target="_blank">
+        네이버 blank
+      </a>
+    </>
   );
 };
 
