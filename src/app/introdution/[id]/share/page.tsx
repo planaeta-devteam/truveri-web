@@ -33,6 +33,8 @@ const SharePage = async ({ params, searchParams }: Props) => {
 
   const infoData = (await infoDataRes.json()) as CheckedData;
 
+  console.log("--infoData ", infoData);
+
   const data = (await pdfFileRes.json()) as {
     createdAt: string;
     digitalCardId: number;

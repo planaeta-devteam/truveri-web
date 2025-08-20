@@ -31,7 +31,6 @@ export default async function Introdution({ params }: { params: Params }) {
   const data = (await res.json()) as CheckedData;
 
   if (!Object.keys(data).length) {
-    // 작품소개서 생성 전
     throw new Error("정보를 가져올 수 없습니다.");
   }
 
@@ -131,7 +130,7 @@ export default async function Introdution({ params }: { params: Params }) {
 
   return (
     <>
-      <PageHeader text="Artwork Information" pageCount={1} logo>
+      <PageHeader text="Artwork Information" pageCount={1} footer="LOGO">
         <div className={`${S["info"]} ${S["artwork"]}`}>
           <div className={S["top"]}>
             <div className={S["thumbnailImage"]}>
@@ -316,26 +315,27 @@ export default async function Introdution({ params }: { params: Params }) {
         </PageHeader>
       )}
 
-      {artist?.map((artist, index) => {
-        const youtubeUrl = setJsonList(artist.youtubeUrl) as ArtistLinkJsonType;
-        const education = setJsonList(artist.education) as ArtistRangeJsonType;
+      {artist?.map((item, index) => {
+        const youtubeUrl = setJsonList(item.youtubeUrl) as ArtistLinkJsonType;
+        const education = setJsonList(item.education) as ArtistRangeJsonType;
         const careerSummary = setJsonList(
-          artist.careerSummary
+          item.careerSummary
         ) as ArtistRangeJsonType;
-        const awards = setJsonList(artist.awards) as ArtistSimpleJsonType;
-        const literature = setJsonList(artist.literature) as ArtistLinkJsonType;
+        const awards = setJsonList(item.awards) as ArtistSimpleJsonType;
+        const literature = setJsonList(item.literature) as ArtistLinkJsonType;
         const soloExhibitions = setJsonList(
-          artist.soloExhibitions
+          item.soloExhibitions
         ) as ArtistSimpleJsonType;
         const selectedExhibitions = setJsonList(
-          artist.selectedExhibitions
+          item.selectedExhibitions
         ) as ArtistSimpleJsonType;
         return (
           <PageHeader
-            text="Artist Information"
-            key={artist.name + index}
-            logo
-            pageCount={artistBeforeNum + (index + 1)}
+            text={`Artist Information`}
+            key={item.name + index}
+            footer={index === artist.length - 1 ? "LOGO" : undefined}
+            // pageCount={index + 1}
+            // pageCount={artistBeforeNum + (index + 1)}
             noHeight
           >
             <div className={S["artist"]}>
@@ -344,10 +344,10 @@ export default async function Introdution({ params }: { params: Params }) {
                   <h3>Artist</h3>
                   <div className={S["artist-info-wrap"]}>
                     <div className={S["names"]}>
-                      <p className={S["name"]}>{artist.name}</p>
-                      {(artist?.nameEn || artist?.nameEtc) && (
+                      <p className={S["name"]}>{item.name}</p>
+                      {(item?.nameEn || item?.nameEtc) && (
                         <div className={S["name-etc"]}>
-                          {artist?.nameEn && <p>{artist.nameEn}</p>}
+                          {item?.nameEn && <p>{item.nameEn}</p>}
                         </div>
                       )}
                     </div>
@@ -356,20 +356,17 @@ export default async function Introdution({ params }: { params: Params }) {
                         Date of Birth
                       </div>
                       <div className={S["year"]}>
-                        <div className={S["year-item"]}>{artist.birthDate}</div>
+                        <div className={S["year-item"]}>{item.birthDate}</div>
                         <div className={S["year-center"]}>~</div>
-                        <div className={S["year-item"]}>{artist.deathDate}</div>
+                        <div className={S["year-item"]}>{item.deathDate}</div>
                       </div>
                     </div>
-                    <p className={S["nationality"]}>{artist.nationality}</p>
+                    <p className={S["nationality"]}>{item.nationality}</p>
                   </div>
                 </div>
                 <div className={S["artist-photo"]}>
-                  {artist?.artistPhoto ? (
-                    <img
-                      src={artist.artistPhoto}
-                      alt={`${artist.name}_photo`}
-                    />
+                  {item?.artistPhoto ? (
+                    <img src={item.artistPhoto} alt={`${item.name}_photo`} />
                   ) : (
                     <></>
                   )}
@@ -460,7 +457,7 @@ export default async function Introdution({ params }: { params: Params }) {
                 )}
               </ArtistGroup>
               <ArtistGroup text="Collections">
-                <p className={S["list"]}>{artist.collection || "-"}</p>
+                <p className={S["list"]}>{item.collection || "-"}</p>
               </ArtistGroup>
               <ArtistGroup text="Literature">
                 {literature ? (
