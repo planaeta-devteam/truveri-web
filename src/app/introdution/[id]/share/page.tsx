@@ -1,14 +1,17 @@
 import { CheckedData } from "@/types/shareCard";
 import DownloadBtn from "../../_components/downloadBtn";
-import PdfPreviewWrapper from "../../_components/pdfPreviewWrapper";
 import S from "./page.module.scss";
 import { notFound } from "next/navigation";
+import ShareView from "../../_components/shareView";
+import PreviewBtn from "../../_components/previewBtn";
 
 type Props = {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ [key: string]: string }>;
 };
-const SharePage = async ({ params }: Props) => {
+const SharePage = async ({ params, searchParams }: Props) => {
   const id = (await params).id;
+  const isPreview = (await searchParams).preview === "true";
 
   const infoDataRes = await fetch(
     `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}/v1/digital-card/${id}/checked-data?type=STATEMENT`,
@@ -53,9 +56,14 @@ const SharePage = async ({ params }: Props) => {
   }[];
   return (
     <div className={S["card"]}>
-      <PdfPreviewWrapper fileUrl={introdutionPdf.url} />
+      <ShareView
+        isPreview={isPreview}
+        pdfUrl={introdutionPdf.url}
+        thumbnailUrl={infoData.thumbnailImage.thumbnailImageUrl}
+      />
       <div className={S["handler"]}>
         <DownloadBtn fileUrl={introdutionPdf.url} />
+        {!isPreview && <PreviewBtn />}
       </div>
     </div>
   );

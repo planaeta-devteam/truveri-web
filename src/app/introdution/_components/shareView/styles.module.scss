@@ -1,0 +1,14 @@
+.container {
+  position: relative;
+  text-align: center;
+
+  .thumbnail {
+    margin-top: 24px;
+    aspect-ratio: 1/1;
+    background-color: $gray-50;
+
+    > img {
+      object-fit: contain;
+    }
+  }
+}

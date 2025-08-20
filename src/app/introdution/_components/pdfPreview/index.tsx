@@ -11,12 +11,10 @@ pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/b
 
 interface Props {
   fileUrl: string;
+  width: number;
 }
 
-const MAX_WIDTH = 420;
-
-const PdfPreview = ({ fileUrl }: Props) => {
-  const [width, setWidth] = useState(0);
+const PdfPreview = ({ fileUrl, width }: Props) => {
   const [numPages, setNumPages] = useState(0);
   const [pageNumber, setPageNumber] = useState(1);
 
@@ -24,19 +22,6 @@ const PdfPreview = ({ fileUrl }: Props) => {
     setNumPages(numPages);
     setPageNumber(1);
   };
-
-  useEffect(() => {
-    const handleResize = () => {
-      const maxWidth =
-        window.innerWidth > MAX_WIDTH ? MAX_WIDTH : window.innerWidth;
-      setWidth(maxWidth - (33 + 20) * 2); // 화면 가로의 80%
-    };
-
-    handleResize(); // 최초 1회 실행
-    window.addEventListener("resize", handleResize);
-
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   return (
     <>

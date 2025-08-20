@@ -1,0 +1,48 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import Image from "next/image";
+import S from "./styles.module.scss";
+import { useEffect, useState } from "react";
+import { ShadowLogo } from "@icons/index";
+
+const MAX_WIDTH = 420;
+
+const PdfPreview = dynamic(() => import("../pdfPreview"), {
+  ssr: false,
+});
+
+interface Props {
+  isPreview: boolean;
+  pdfUrl: string;
+  thumbnailUrl: string;
+}
+const ShareView = ({ isPreview, pdfUrl, thumbnailUrl }: Props) => {
+  const [width, setWidth] = useState(0);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const maxWidth =
+        window.innerWidth > MAX_WIDTH ? MAX_WIDTH : window.innerWidth;
+      setWidth(maxWidth - (33 + 20) * 2); // 화면 가로의 80%
+    };
+
+    handleResize(); // 최초 1회 실행
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  return isPreview ? (
+    <PdfPreview fileUrl={pdfUrl} width={width} />
+  ) : (
+    <div className={S["container"]} style={{ width }}>
+      <ShadowLogo />
+      <div className={S["thumbnail"]}>
+        <Image src={thumbnailUrl} alt="" fill />
+      </div>
+    </div>
+  );
+};
+
+export default ShareView;
