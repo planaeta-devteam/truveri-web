@@ -12,7 +12,6 @@ const Label = async ({ params }: { params: Params }) => {
     `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}/v1/html-to-pdf/${id}/basic`,
     {
       cache: "no-store",
-      // next: { revalidate: 60 }, // ISR 사용 시 (선택)
     }
   );
 
@@ -102,7 +101,7 @@ const Label = async ({ params }: { params: Params }) => {
             </div>
           </div>
         </div>
-        <TruveriLogo height={40} />
+        <TruveriLogo height={32} />
       </div>
     </div>
   );
