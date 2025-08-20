@@ -23,9 +23,9 @@ const AppBanner = ({ id }: Props) => {
       <button
         onClick={() =>
           openApp({
-            iosScheme: `${APPLINK.IOS.scheme}cardView?cardId=${id}`,
+            iosScheme: `${APPLINK.IOS.scheme}cardview?cardId=${id}`,
             iosStore: APPLINK.IOS.store,
-            androidScheme: `${APPLINK.AOS.scheme}cardView?cardId=${id}`,
+            androidScheme: `${APPLINK.AOS.scheme}cardview?cardId=${id}`,
             androidStore: `${APPLINK.AOS.store}&referrer=cardId%3D${id}`,
             androidPackage: APPLINK.AOS.store.split("id=")[1],
           })
