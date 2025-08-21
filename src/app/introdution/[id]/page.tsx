@@ -312,11 +312,11 @@ export default async function Introdution({ params }: { params: Params }) {
           <div className={`${S["info"]} ${S["etc"]}`}>
             <div className={S["item"]}>
               <h3>Artwork Location</h3>
-              <p>{remarkText}</p>
+              <p>{remarkText || "-"}</p>
             </div>
             <div className={S["item"]}>
               <h3>Note</h3>
-              <p>{noteText}</p>
+              <p>{noteText || "-"}</p>
             </div>
           </div>
         </PageWrap>

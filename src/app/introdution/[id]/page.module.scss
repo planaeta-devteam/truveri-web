@@ -45,6 +45,8 @@
       line-height: 25px;
       font-weight: 400;
       letter-spacing: -0.02rem;
+      word-break: break-all;
+      white-space: pre-line;
     }
 
     .title-group {
@@ -109,9 +111,6 @@
 
     .item {
       display: flex;
-      gap: 22px;
-
-      display: flex;
       align-items: flex-start;
       gap: 20px;
 
@@ -125,6 +124,8 @@
         font-weight: 400;
         line-height: 25px;
         letter-spacing: -0.02rem;
+        word-break: break-all;
+        white-space: pre-line;
       }
     }
   }
@@ -232,8 +233,6 @@
     flex-shrink: 0;
     width: 150px;
     height: 150px;
-    // width: 40mm;
-    // height: 40mm;
     background-color: $gray-100;
 
     > img {
@@ -255,11 +254,12 @@
   letter-spacing: -0.02rem;
   color: $gray-900;
 
-  word-break: break-all;
-
   &-item {
     display: flex;
     gap: 10px;
+
+    word-break: break-all;
+    white-space: pre-line;
   }
 
   a {

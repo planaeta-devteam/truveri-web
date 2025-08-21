@@ -67,7 +67,10 @@ const SharePage = async ({ params, searchParams }: Props) => {
         thumbnailUrl={infoData?.thumbnailImage.thumbnailImageUrl}
       />
       <div className={S["handler"]}>
-        <DownloadBtn fileUrl={introdutionPdf.url} />
+        <DownloadBtn
+          fileUrl={introdutionPdf.url}
+          fileName={infoData?.title?.title}
+        />
         {!isPreview && <PreviewBtn />}
       </div>
     </div>
