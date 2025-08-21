@@ -277,7 +277,9 @@
   gap: 2px;
 
   &-item {
+    flex-shrink: 0;
     width: 42px;
+    word-break: keep-all;
   }
 
   &-center {
