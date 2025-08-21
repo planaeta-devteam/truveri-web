@@ -4,6 +4,7 @@ import S from "./page.module.scss";
 import { notFound } from "next/navigation";
 import ShareView from "../../_components/shareView";
 import PreviewBtn from "../../_components/previewBtn";
+import { CUSTOM_ERROR, CUSTOM_LOG } from "@/utils/customLog";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -28,12 +29,13 @@ const SharePage = async ({ params, searchParams }: Props) => {
   );
 
   if (!infoDataRes.ok || !pdfFileRes.ok) {
+    if (!infoDataRes.ok) CUSTOM_ERROR(`infoDataRes => ${infoDataRes}`);
+    if (!pdfFileRes.ok) CUSTOM_ERROR(`pdfFileRes => ${pdfFileRes}`);
     throw new Error("정보를 가져올 수 없습니다.");
   }
 
   const infoData = (await infoDataRes.json()) as CheckedData;
-
-  console.log("--infoData ", infoData);
+  CUSTOM_LOG(`infoData => ${infoData}`);
 
   const data = (await pdfFileRes.json()) as {
     createdAt: string;
@@ -61,7 +63,7 @@ const SharePage = async ({ params, searchParams }: Props) => {
       <ShareView
         isPreview={isPreview}
         pdfUrl={introdutionPdf.url}
-        thumbnailUrl={infoData.thumbnailImage.thumbnailImageUrl}
+        thumbnailUrl={infoData?.thumbnailImage.thumbnailImageUrl}
       />
       <div className={S["handler"]}>
         <DownloadBtn fileUrl={introdutionPdf.url} />

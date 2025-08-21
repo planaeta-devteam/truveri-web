@@ -27,7 +27,6 @@ const AppBanner = ({ id }: Props) => {
             iosStore: APPLINK.IOS.store,
             androidScheme: `${APPLINK.AOS.scheme}cardview?cardId=${id}`,
             androidStore: `${APPLINK.AOS.store}&referrer=cardId%3D${id}`,
-            androidPackage: APPLINK.AOS.store.split("id=")[1],
           })
         }
       >

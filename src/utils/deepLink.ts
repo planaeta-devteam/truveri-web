@@ -1,8 +1,7 @@
 type OpenAppOpts = {
   iosScheme: string;
   iosStore: string;
-  androidScheme?: string;
-  androidPackage?: string;
+  androidScheme: string;
   androidStore: string;
   webFallback?: string;
   timeoutMs?: number;
@@ -13,7 +12,6 @@ export function openApp({
   iosScheme,
   iosStore,
   androidScheme,
-  androidPackage,
   androidStore,
   webFallback,
   timeoutMs = 1200,
@@ -40,20 +38,7 @@ export function openApp({
   window.addEventListener("blur", clear);
 
   if (isAndroid) {
-    if (androidPackage) {
-      // ✅ intent:// 방식 (Chrome 권장)
-      const scheme = (androidScheme || iosScheme).split("://")[0];
-      const intentUrl =
-        (androidScheme || iosScheme) +
-        `#Intent;scheme=${encodeURIComponent(
-          scheme
-        )};package=${androidPackage};`;
-
-      window.location.href = intentUrl;
-    } else {
-      // ✅ 패키지명 모를 때: 스킴 + 타임아웃
-      window.location.href = androidScheme || iosScheme;
-    }
+    window.location.href = androidScheme;
 
     timer = window.setTimeout(() => {
       window.location.href = androidStore || webFallback || iosStore;

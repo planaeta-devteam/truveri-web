@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import S from "./styles.module.scss";
 import { useEffect, useState } from "react";
-import { ShadowLogo } from "@icons/index";
+import { LoadingSpinner, ShadowLogo } from "@icons/index";
 
 const MAX_WIDTH = 420;
 
@@ -15,7 +15,7 @@ const PdfPreview = dynamic(() => import("../pdfPreview"), {
 interface Props {
   isPreview: boolean;
   pdfUrl: string;
-  thumbnailUrl: string;
+  thumbnailUrl?: string;
 }
 const ShareView = ({ isPreview, pdfUrl, thumbnailUrl }: Props) => {
   const [width, setWidth] = useState(0);
@@ -39,7 +39,11 @@ const ShareView = ({ isPreview, pdfUrl, thumbnailUrl }: Props) => {
     <div className={S["container"]} style={{ width }}>
       <ShadowLogo />
       <div className={S["thumbnail"]}>
-        <Image src={thumbnailUrl} alt="" fill />
+        {thumbnailUrl ? (
+          <Image src={thumbnailUrl} alt="" fill />
+        ) : (
+          <LoadingSpinner />
+        )}
       </div>
     </div>
   );
