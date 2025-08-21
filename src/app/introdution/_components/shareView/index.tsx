@@ -22,7 +22,7 @@ const ShareView = ({ isPreview, pdfUrl, thumbnailUrl }: Props) => {
   const [width, setWidth] = useState(0);
 
   useEffect(() => {
-    exitInApp();
+    // exitInApp();
 
     const handleResize = () => {
       const maxWidth =

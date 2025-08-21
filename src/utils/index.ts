@@ -21,7 +21,11 @@ export const fileDownload = async (
   fileName = "작품소개서"
 ): Promise<void> => {
   try {
-    const res = await fetch(url);
+    const res = await fetch(url, {
+      headers: {
+        "Content-Type": "application/pdf",
+      },
+    });
     if (!res.ok) {
       throw new Error(`[${res.status}] 파일을 가져오지 못했습니다.`);
     }
