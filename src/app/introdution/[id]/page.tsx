@@ -11,6 +11,7 @@ import { FooterLogo, LinkIcon, SimpleLogo } from "@icons/index";
 import { setArtworkSize } from "@/utils/digitalcard";
 import { PropsWithChildren } from "react";
 import PageWrap from "../_components/pageWrap";
+import { RedirectType, notFound, redirect } from "next/navigation";
 
 type Params = Promise<{ id: string }>;
 
@@ -25,13 +26,19 @@ export default async function Introdution({ params }: { params: Params }) {
   );
 
   if (!res.ok) {
-    throw new Error("정보를 가져올 수 없습니다.");
+    notFound();
   }
 
   const data = (await res.json()) as CheckedData;
 
   if (!Object.keys(data).length) {
-    throw new Error("정보를 가져올 수 없습니다.");
+    redirect(
+      `/404?errMsg=${encodeURI(
+        "디지털카드 생성자에게\n작품소개서 생성을 요청해주세요"
+      )}`,
+      RedirectType.push
+    );
+    // notFound();
   }
 
   const settingData = (data: CheckedData) => {
@@ -464,7 +471,9 @@ export default async function Introdution({ params }: { params: Params }) {
                 )}
               </ArtistGroup>
               <ArtistGroup text="Collections">
-                <p className={S["list"]}>{item.collection || "-"}</p>
+                <p className={S["artist-collection"]}>
+                  {item.collection || "-"}
+                </p>
               </ArtistGroup>
               <ArtistGroup text="Literature">
                 {literature ? (

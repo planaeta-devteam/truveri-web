@@ -3,6 +3,7 @@ import S from "./page.module.scss";
 import sizeOf from "image-size";
 import { TruveriLogo } from "@icons/index";
 import { setArtworkSize } from "@/utils/digitalcard";
+import { notFound } from "next/navigation";
 
 type Params = Promise<{ id: string }>;
 
@@ -16,14 +17,14 @@ const Label = async ({ params }: { params: Params }) => {
   );
 
   if (!res.ok) {
-    throw new Error("정보를 가져올 수 없습니다.");
+    notFound();
   }
 
   const data = (await res.json()) as BasicData;
 
   if (!Object.keys(data).length) {
     // 작품소개서 생성 전
-    throw new Error("정보를 가져올 수 없습니다.");
+    notFound();
   }
 
   const thumbnailUrl = data.thumbnailImageUrl;
@@ -57,15 +58,23 @@ const Label = async ({ params }: { params: Params }) => {
           <div className={S["item"]}>
             <span className={S["label"]}>Title</span>
             <div className={S["info"]}>
-              <p className={S["info-main"]}>{data.title}</p>
-              <p className={S["info-sub"]}>{data?.titleEn}</p>
+              <p className={`${S["info-main"]} ${S["ellipsis"]}`}>
+                {data.title}
+              </p>
+              <p className={`${S["info-sub"]} ${S["ellipsis"]}`}>
+                {data?.titleEn}
+              </p>
             </div>
           </div>
           <div className={S["item"]}>
             <span className={S["label"]}>Artist</span>
             <div className={S["info"]}>
-              <p className={S["info-main"]}>{data.artistName}</p>
-              <p className={S["info-sub"]}>{data?.artistNameEn}</p>
+              <p className={`${S["info-main"]} ${S["ellipsis"]}`}>
+                {data.artistName}
+              </p>
+              <p className={`${S["info-sub"]} ${S["ellipsis"]}`}>
+                {data?.artistNameEn}
+              </p>
             </div>
           </div>
           <div className={S["item"]}>

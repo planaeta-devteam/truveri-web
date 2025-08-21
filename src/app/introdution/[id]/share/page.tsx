@@ -31,7 +31,7 @@ const SharePage = async ({ params, searchParams }: Props) => {
   if (!infoDataRes.ok || !pdfFileRes.ok) {
     if (!infoDataRes.ok) CUSTOM_ERROR(`infoDataRes => ${infoDataRes}`);
     if (!pdfFileRes.ok) CUSTOM_ERROR(`pdfFileRes => ${pdfFileRes}`);
-    throw new Error("정보를 가져올 수 없습니다.");
+    notFound();
   }
 
   const infoData = (await infoDataRes.json()) as CheckedData;

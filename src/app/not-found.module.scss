@@ -1,0 +1,21 @@
+.container {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  background-color: $bg-02;
+
+  .main {
+    font-size: 23px;
+    font-weight: 600;
+  }
+
+  .msg {
+    white-space: pre-line;
+    text-align: center;
+    line-height: 140%;
+  }
+}

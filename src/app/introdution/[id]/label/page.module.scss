@@ -74,6 +74,22 @@ $--h: 1050px;
             color: #ffffffb2;
             font-weight: 400;
           }
+
+          .ellipsis {
+            display: -webkit-box;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+          }
+
+          &-main:not(.ellipsis) {
+            display: -webkit-box;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 1;
+          }
         }
       }
     }

@@ -241,6 +241,16 @@
       object-fit: contain;
     }
   }
+
+  &-collection {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 25px;
+    letter-spacing: -0.02rem;
+    color: $gray-900;
+    word-break: break-all;
+    white-space: pre-line;
+  }
 }
 
 .list {

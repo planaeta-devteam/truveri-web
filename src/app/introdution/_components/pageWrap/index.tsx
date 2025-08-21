@@ -6,7 +6,6 @@ import S from "./styles.module.scss";
 
 interface HeaderProps extends PropsWithChildren {
   text: string;
-  noHeader?: boolean;
   footer?: "LOGO" | "TXT";
   pageCount?: number;
   noHeight?: boolean;
@@ -14,7 +13,6 @@ interface HeaderProps extends PropsWithChildren {
 const PageWrap = ({
   text,
   children,
-  noHeader,
   footer,
   pageCount,
   noHeight,
