@@ -50,10 +50,11 @@ export function openApp({
         )};package=${androidPackage};`;
 
       window.location.href = intentUrl;
+    } else {
+      // ✅ 패키지명 모를 때: 스킴 + 타임아웃
+      window.location.href = androidScheme || iosScheme;
     }
 
-    // ✅ 패키지명 모를 때: 스킴 + 타임아웃
-    window.location.href = androidScheme || iosScheme;
     timer = window.setTimeout(() => {
       window.location.href = androidStore || webFallback || iosStore;
     }, timeoutMs);

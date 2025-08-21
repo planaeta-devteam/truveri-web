@@ -255,6 +255,8 @@
   letter-spacing: -0.02rem;
   color: $gray-900;
 
+  word-break: break-all;
+
   &-item {
     display: flex;
     gap: 10px;
