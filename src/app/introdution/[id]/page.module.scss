@@ -126,6 +126,17 @@
         letter-spacing: -0.02rem;
         word-break: break-all;
         white-space: pre-line;
+
+        &.note {
+          font-size: 14px;
+          line-height: 23px;
+
+          display: -webkit-box;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 32;
+        }
       }
     }
   }

@@ -323,7 +323,7 @@ export default async function Introdution({ params }: { params: Params }) {
             </div>
             <div className={S["item"]}>
               <h3>Note</h3>
-              <p>{noteText || "-"}</p>
+              <p className={S["note"]}>{noteText || "-"}</p>
             </div>
           </div>
         </PageWrap>
