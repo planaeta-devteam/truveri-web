@@ -23,7 +23,7 @@ export const fileDownload = async (
   try {
     const res = await fetch(url, {
       headers: {
-        "Content-Type": "application/pdf",
+        Accept: "application/pdf",
       },
     });
     if (!res.ok) {
