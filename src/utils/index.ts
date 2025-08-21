@@ -61,9 +61,14 @@ export const exitInApp = () => {
         `#Intent;scheme=https;package=com.android.chrome;end`;
       window.location.href = intentUrl;
     } else if (isIOS) {
-      // ✅ iOS → Safari로 열도록 유도
-      // Universal Link 권장, 없으면 그냥 새창
-      window.location.href = currentUrl;
+      if (navigator.share) {
+        navigator
+          .share({ url: currentUrl, title: document.title })
+          .catch(() => {
+            // 사용자가 닫음 / 미지원 → 아래 안내 유지
+          });
+      }
+      // window.location.href = currentUrl;
     }
   }
 };
