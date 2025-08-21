@@ -35,7 +35,7 @@ const SharePage = async ({ params, searchParams }: Props) => {
   }
 
   const infoData = (await infoDataRes.json()) as CheckedData;
-  CUSTOM_LOG(`infoData => ${infoData}`);
+  CUSTOM_LOG(`infoData => ${JSON.stringify(infoData, null, 2)}`);
 
   const data = (await pdfFileRes.json()) as {
     createdAt: string;
