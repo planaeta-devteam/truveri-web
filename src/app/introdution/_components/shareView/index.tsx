@@ -5,6 +5,7 @@ import Image from "next/image";
 import S from "./styles.module.scss";
 import { useEffect, useState } from "react";
 import { LoadingSpinner, ShadowLogo } from "@icons/index";
+import { exitInApp } from "@/utils";
 
 const MAX_WIDTH = 420;
 
@@ -21,6 +22,8 @@ const ShareView = ({ isPreview, pdfUrl, thumbnailUrl }: Props) => {
   const [width, setWidth] = useState(0);
 
   useEffect(() => {
+    exitInApp();
+
     const handleResize = () => {
       const maxWidth =
         window.innerWidth > MAX_WIDTH ? MAX_WIDTH : window.innerWidth;

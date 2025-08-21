@@ -58,6 +58,7 @@ const SharePage = async ({ params, searchParams }: Props) => {
     type: "STATEMENT";
     url: string;
   }[];
+
   return (
     <div className={S["card"]}>
       <ShareView

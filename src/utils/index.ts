@@ -42,3 +42,28 @@ export const fileDownload = async (
     CUSTOM_ERROR(`file download => ${err}`);
   }
 };
+
+export const exitInApp = () => {
+  const ua = navigator.userAgent || "";
+  const isAndroid = /Android/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+  // 인앱 여부 간단 감지 (카카오톡, 인스타그램, 페이스북 등)
+  const isInApp = /KAKAOTALK|FB_IAB|Instagram|NAVER|Whale/i.test(ua);
+
+  if (isInApp) {
+    const currentUrl = window.location.href;
+
+    if (isAndroid) {
+      // ✅ Android Chrome으로 강제 오픈
+      const intentUrl =
+        `intent://${currentUrl.replace(/^https?:\/\//, "")}` +
+        `#Intent;scheme=https;package=com.android.chrome;end`;
+      window.location.href = intentUrl;
+    } else if (isIOS) {
+      // ✅ iOS → Safari로 열도록 유도
+      // Universal Link 권장, 없으면 그냥 새창
+      window.location.href = currentUrl;
+    }
+  }
+};
