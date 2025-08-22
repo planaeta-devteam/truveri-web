@@ -7,7 +7,7 @@ import {
   CheckedData,
   ECHO_NAME,
 } from "@/types/shareCard";
-import { FooterLogo, LinkIcon, SimpleLogo } from "@icons/index";
+import { EmptyPhotoIcon, FooterLogo, LinkIcon, SimpleLogo } from "@icons/index";
 import { setArtworkSize } from "@/utils/digitalcard";
 import { PropsWithChildren } from "react";
 import PageWrap from "../_components/pageWrap";
@@ -31,14 +31,10 @@ export default async function Introdution({ params }: { params: Params }) {
 
   const data = (await res.json()) as CheckedData;
 
-  if (!Object.keys(data).length) {
-    redirect(
-      `/404?errMsg=${encodeURI(
-        "디지털카드 생성자에게\n작품소개서 생성을 요청해주세요"
-      )}`,
-      RedirectType.push
-    );
-    // notFound();
+  console.log("---", data);
+
+  if (!Object.keys(data).length || !data?.thumbnailImage) {
+    notFound();
   }
 
   const settingData = (data: CheckedData) => {
@@ -382,7 +378,7 @@ export default async function Introdution({ params }: { params: Params }) {
                   {item?.artistPhoto ? (
                     <img src={item.artistPhoto} alt={`${item.name}_photo`} />
                   ) : (
-                    <></>
+                    <EmptyPhotoIcon width={120} height={120} />
                   )}
                 </div>
               </div>

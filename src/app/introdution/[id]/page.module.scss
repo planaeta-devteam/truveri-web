@@ -13,7 +13,6 @@
         position: relative;
         width: 100%;
         height: 552px;
-        background-color: $gray-100;
 
         > img {
           object-fit: contain;
@@ -84,7 +83,6 @@
     .fullimg {
       margin-top: 18px;
       flex: 1;
-      background-color: $gray-100;
 
       > img {
         object-fit: contain;
@@ -241,10 +239,12 @@
   }
 
   &-photo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     flex-shrink: 0;
     width: 150px;
     height: 150px;
-    background-color: $gray-100;
 
     > img {
       width: 100%;

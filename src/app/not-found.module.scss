@@ -8,14 +8,8 @@
   color: #fff;
   background-color: $bg-02;
 
-  .main {
-    font-size: 23px;
-    font-weight: 600;
-  }
-
-  .msg {
-    white-space: pre-line;
-    text-align: center;
-    line-height: 140%;
+  > img {
+    width: 100%;
+    height: auto;
   }
 }
