@@ -1,4 +1,4 @@
-import { CUSTOM_ERROR } from "./customLog";
+import { CUSTOM_ERROR, CUSTOM_LOG } from "./customLog";
 
 function blobToDataURL(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -23,6 +23,7 @@ export const fileDownload = async (
   const isAndroid = /Android/i.test(ua);
   const isInApp = /KAKAOTALK|FB_IAB|Instagram|NAVER|Whale/i.test(ua);
 
+  CUSTOM_LOG(`파일다운로드 :: isInApp => ${isInApp} (${ua})`);
   if (isAndroid && isInApp) {
     const a = document.createElement("a");
     a.href = url;
