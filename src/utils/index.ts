@@ -19,35 +19,42 @@ export const fileDownload = async (
   url: string,
   fileName?: string
 ): Promise<void> => {
-  // const ua = navigator.userAgent || "";
-  // const isInApp = /KAKAOTALK|FB_IAB|Instagram|NAVER|Whale/i.test(ua);
-  // const isAndroid = /Android/i.test(ua);
+  const ua = navigator.userAgent || "";
+  const isAndroid = /Android/i.test(ua);
+  const isInApp = /KAKAOTALK|FB_IAB|Instagram|NAVER|Whale/i.test(ua);
 
-  // if (isAndroid && isInApp) {
-  //   exitInAppForAOS(url);
-  // } else {
-  // }
-  try {
-    const res = await fetch(url);
-    if (!res.ok) {
-      throw new Error(`[${res.status}] 파일을 가져오지 못했습니다.`);
-    }
-
-    // 응답을 Blob으로 변환 후 DataURL 변환
-    const blob = await res.blob();
-
-    const dataUrl = await blobToDataURL(blob);
-
+  if (isAndroid && isInApp) {
     const a = document.createElement("a");
-    a.href = dataUrl;
+    a.href = url;
     a.download = `${fileName ? `작품소개서_${fileName}` : "작품소개서"}.pdf`;
     a.style.display = "none";
 
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-  } catch (err) {
-    CUSTOM_ERROR(`file download => ${err}`);
+  } else {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) {
+        throw new Error(`[${res.status}] 파일을 가져오지 못했습니다.`);
+      }
+
+      // 응답을 Blob으로 변환 후 DataURL 변환
+      const blob = await res.blob();
+
+      const dataUrl = await blobToDataURL(blob);
+
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = `${fileName ? `작품소개서_${fileName}` : "작품소개서"}.pdf`;
+      a.style.display = "none";
+
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    } catch (err) {
+      CUSTOM_ERROR(`file download => ${err}`);
+    }
   }
 };
 

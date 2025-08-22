@@ -29,15 +29,14 @@ const SharePage = async ({ params, searchParams }: Props) => {
   );
 
   if (!infoDataRes.ok || !pdfFileRes.ok) {
-    if (!infoDataRes.ok) CUSTOM_ERROR(`infoDataRes => ${infoDataRes}`);
-    if (!pdfFileRes.ok) CUSTOM_ERROR(`pdfFileRes => ${pdfFileRes}`);
+    CUSTOM_ERROR(
+      `share response ok => info : ${infoDataRes.ok}, pdf : ${pdfFileRes.ok}`
+    );
     notFound();
   }
 
   const infoData = (await infoDataRes.json()) as CheckedData;
-  CUSTOM_LOG(`infoData => ${JSON.stringify(infoData, null, 2)}`);
-
-  const data = (await pdfFileRes.json()) as {
+  const pdfFileData = (await pdfFileRes.json()) as {
     createdAt: string;
     digitalCardId: number;
     id: number;
@@ -46,18 +45,13 @@ const SharePage = async ({ params, searchParams }: Props) => {
     url: string;
   }[];
 
-  if (!data.length) {
+  if (!pdfFileData.length || !infoData?.thumbnailImage) {
+    CUSTOM_LOG(`infoData => ${Object.keys(infoData).join(",")}`);
+    CUSTOM_LOG(`pdfFileData => ${JSON.stringify(pdfFileData, null, 2)}`);
     notFound();
   }
 
-  const [introdutionPdf] = data as {
-    createdAt: string;
-    digitalCardId: number;
-    id: number;
-    isLatest: boolean;
-    type: "STATEMENT";
-    url: string;
-  }[];
+  const [introdutionPdf] = pdfFileData;
 
   return (
     <div className={S["card"]}>
