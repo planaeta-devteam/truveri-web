@@ -38,6 +38,7 @@ export const fileDownload = async (
       CUSTOM_ERROR(`AOS WEB file download => ${err} (${ua})`);
     }
   }
+
   if (isIOS) {
     try {
       const res = await fetch(url);
@@ -45,6 +46,8 @@ export const fileDownload = async (
         throw new Error(`[${res.status}] 파일을 가져오지 못했습니다.`);
       }
       const blob = await res.blob();
+
+      // 일반 브라우저에서 data Url 사용이 안됨, 카카오인앱은 data Url로 사용해야 함(카카오 데브센터 답변)
       if (isInApp) {
         downloadUrl = await blobToDataURL(blob);
       } else {
@@ -59,9 +62,12 @@ export const fileDownload = async (
 
   const a = document.createElement("a");
   a.href = downloadUrl;
-  a.target = "_blank";
   a.download = `${fileName ? `작품소개서_${fileName}` : "작품소개서"}.pdf`;
   a.style.display = "none";
+
+  if (!(isAndroid && isInApp)) {
+    a.target = "_blank";
+  }
 
   document.body.appendChild(a);
   a.click();
