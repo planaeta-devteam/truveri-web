@@ -1,12 +1,11 @@
 "use client";
 
+import "@/app/_polyfills/url-parse";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import S from "./styles.module.scss";
 import { useEffect, useState } from "react";
 import { LoadingSpinner, ShadowLogo } from "@icons/index";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { fileDownload } from "@/utils";
 
 const MAX_WIDTH = 420;
 
