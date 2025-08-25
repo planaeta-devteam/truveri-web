@@ -31,8 +31,6 @@ export default async function Introdution({ params }: { params: Params }) {
 
   const data = (await res.json()) as CheckedData;
 
-  console.log("---", data);
-
   if (!Object.keys(data).length || !data?.thumbnailImage) {
     notFound();
   }
