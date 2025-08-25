@@ -1,0 +1,35 @@
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 16px;
+  color: #fff;
+  background-color: #000a11;
+
+  .content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: -0.2px;
+
+    > img {
+      width: 34px;
+      height: 34px;
+    }
+  }
+
+  > button {
+    border-radius: 99px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 100%;
+    letter-spacing: -0.02rem;
+    color: #000a11;
+    background-color: #fff;
+  }
+}

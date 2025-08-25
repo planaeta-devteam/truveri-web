@@ -1,43 +1,46 @@
 import localFont from "next/font/local";
 import "./globals.css";
 
+const songMyung = localFont({
+  src: [
+    {
+      path: "../fonts/SongMyung-Regular.ttf",
+      style: "normal",
+      weight: "400 600 700 800",
+    },
+  ],
+  display: "swap",
+  variable: "--font-songmyung",
+});
 const pretendard = localFont({
   src: [
     {
-      path: "../fonts/Pretendard-Regular.woff2",
-      weight: "400",
-      style: "regular",
+      path: "../fonts/PretendardVariable.woff2",
+      style: "normal",
+      weight: "400 600 700 800",
     },
-    {
-      path: "../fonts/Pretendard-Regular.woff",
-      weight: "400",
-      style: "regular",
-    },
-    {
-      path: "../fonts/Pretendard-Medium.woff2",
-      weight: "500",
-      style: "medium",
-    },
-    { path: "../fonts/Pretendard-Medium.woff", weight: "500", style: "medium" },
-    {
-      path: "../fonts/Pretendard-SemiBold.woff2",
-      weight: "600",
-      style: "semi bold",
-    },
-    {
-      path: "../fonts/Pretendard-SemiBold.woff",
-      weight: "600",
-      style: "semi bold",
-    },
-    { path: "../fonts/Pretendard-Bold.woff2", weight: "700", style: "bold" },
-    { path: "../fonts/Pretendard-Bold.woff", weight: "700", style: "bold" },
   ],
   display: "swap",
+  variable: "--font-pretendard",
+});
+const pretendardJP = localFont({
+  src: [
+    {
+      path: "../fonts/PretendardJPVariable.woff2",
+      style: "normal",
+      weight: "400 600 700 800",
+    },
+  ],
+  display: "swap",
+  variable: "--font-pretendard-jp",
 });
 
 export const metadata = {
   title: "Truveri",
   description: "Truveri Web",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_BASE_URL ?? "https://truveri.co.kr"
+  ),
 };
 
 export default function RootLayout({
@@ -47,7 +50,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ko">
-      <body className={`${pretendard.className}`}>{children}</body>
+      <body
+        className={`${pretendard.variable} ${pretendardJP.variable} ${songMyung.variable}`}
+      >
+        {children}
+      </body>
     </html>
   );
 }

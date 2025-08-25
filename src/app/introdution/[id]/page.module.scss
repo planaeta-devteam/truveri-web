@@ -1,107 +1,309 @@
-.container {
+.info {
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  width: 210mm;
-  height: 297mm;
-  padding: 8mm;
 
-  .top {
+  &.artwork {
+    flex-direction: column;
+
+    .top {
+      padding: 28px 41px;
+      border-bottom: 2px solid $primary-200;
+
+      .thumbnailImage {
+        position: relative;
+        width: 100%;
+        height: 552px;
+
+        > img {
+          object-fit: contain;
+        }
+      }
+    }
+
+    .bottom {
+      margin-top: 28px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+  }
+
+  &-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+
+    h3 {
+      width: 110px;
+      color: $primary-600;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 25px;
+      font-weight: 400;
+      letter-spacing: -0.02rem;
+      word-break: break-all;
+      white-space: pre-line;
+    }
+
+    .title-group {
+      &-ko {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 25px;
+        letter-spacing: -0.02rem;
+      }
+
+      &-en {
+        margin-top: 5px;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 140%;
+        letter-spacing: -0.02rem;
+        color: $gray-500;
+      }
+    }
+  }
+
+  &.additional,
+  &.guarentee,
+  &.insurance,
+  &.invoice,
+  &.receipt {
+    flex-direction: column;
     flex: 1;
+    padding: 28px 0;
 
-    .thumbnailImage {
-      position: relative;
-      width: 100%;
-      height: 160mm;
-      background-color: #ddd;
+    h3 {
+      color: $secondary-700;
+    }
+
+    .fullimg {
+      margin-top: 18px;
+      flex: 1;
 
       > img {
         object-fit: contain;
       }
     }
+  }
 
-    .title {
-      margin-top: 12mm;
+  &.video {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 20px;
+    padding: 28px 0;
 
-      p {
-        font-size: 14pt;
-        margin-top: 1mm;
-        color: #888;
-      }
-    }
-
-    .artist {
-      margin-top: 8mm;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10mm;
-
-      .name {
-        display: flex;
-        align-items: center;
-        gap: 2mm;
-
-        > span {
-          font-size: 9pt;
-          color: #888;
-        }
-      }
-
-      p {
-        font-size: 9pt;
-        margin-top: 1mm;
-        color: #888;
-      }
+    h3 {
+      color: $secondary-700;
     }
   }
 
-  .info {
-    margin-top: 6mm;
-    display: flex;
+  &.etc {
     flex-direction: column;
-    gap: 6mm;
+    flex: 1;
+    padding: 28px 0;
+    gap: 20px;
 
-    &-type,
-    &-material,
-    &-size,
-    &-productionYear,
-    &-additional,
-    &-guarantee,
-    &-invoice,
-    &-location,
-    &-receipt {
+    .item {
       display: flex;
       align-items: flex-start;
-      gap: 4mm;
+      gap: 20px;
 
-      font-size: 9pt;
+      h3 {
+        width: 134px;
+        color: $secondary-700;
+      }
+
+      p {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 25px;
+        letter-spacing: -0.02rem;
+        word-break: break-all;
+        white-space: pre-line;
+
+        &.note {
+          font-size: 14px;
+          line-height: 23px;
+
+          display: -webkit-box;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 32;
+        }
+      }
     }
-
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 2mm;
-    }
-  }
-
-  h1 {
-    font-size: 21pt;
-  }
-
-  h2 {
-    font-size: 12pt;
-  }
-
-  h3 {
-    flex-shrink: 0;
-    width: 50mm;
-    font-size: 10pt;
-    font-weight: 400;
-    color: #28678f;
   }
 
   a {
-    &:hover {
-      opacity: 0.7;
+    gap: 6px;
+  }
+}
+
+.artist {
+  margin: 28px 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: space-between;
+
+  &-group {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+
+    &:first-child {
+      padding-top: 0;
     }
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    &:not(:last-child) {
+      border-bottom: 1px solid $primary-200;
+    }
+  }
+
+  &-info {
+    width: 100%;
+    display: flex;
+    gap: 20px;
+
+    h3 {
+      width: 120px;
+    }
+
+    &-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .names {
+      .name {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 25px;
+        letter-spacing: -0.02rem;
+
+        &-etc {
+          margin-top: 5px;
+          font-size: 14px;
+          line-height: 140%;
+          font-weight: 500;
+          letter-spacing: -0.02rem;
+          color: $gray-500;
+        }
+      }
+    }
+
+    .birth-death,
+    .nationality {
+      font-size: 16px;
+      line-height: 140%;
+      letter-spacing: -0.02rem;
+    }
+
+    .birth-death {
+      display: flex;
+      gap: 6px;
+
+      &-label {
+      }
+    }
+
+    .exhibition {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+
+      &-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      &-title {
+        font-size: 18px;
+        line-height: 25px;
+        letter-spacing: -0.02rem;
+        font-family: var(--font-songmyung);
+      }
+    }
+  }
+
+  &-photo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 150px;
+    height: 150px;
+
+    > img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  &-collection {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 25px;
+    letter-spacing: -0.02rem;
+    color: $gray-900;
+    word-break: break-all;
+    white-space: pre-line;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25px;
+  letter-spacing: -0.02rem;
+  color: $gray-900;
+
+  &-item {
+    display: flex;
+    gap: 10px;
+
+    word-break: break-all;
+    white-space: pre-line;
+  }
+
+  a {
+    gap: 10px;
+  }
+}
+
+.linkIcon {
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.year {
+  display: flex;
+  gap: 2px;
+
+  &-item {
+    flex-shrink: 0;
+    width: 42px;
+    word-break: keep-all;
+  }
+
+  &-center {
+    width: 14px;
   }
 }

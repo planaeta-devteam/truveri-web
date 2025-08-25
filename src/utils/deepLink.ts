@@ -1,0 +1,63 @@
+type OpenAppOpts = {
+  iosScheme: string;
+  iosStore: string;
+  androidScheme: string;
+  androidStore: string;
+  webFallback?: string;
+  timeoutMs?: number;
+};
+
+/** 앱 딥링크 : 실패시 앱스토어 또는 웹주소 오픈 */
+export function openApp({
+  iosScheme,
+  iosStore,
+  androidScheme,
+  androidStore,
+  webFallback,
+  timeoutMs = 1200,
+}: OpenAppOpts) {
+  const ua = navigator.userAgent || "";
+  const isAndroid = /Android/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+  let timer: number | null = null;
+
+  const clear = () => {
+    if (timer) {
+      window.clearTimeout(timer);
+      timer = null;
+    }
+    document.removeEventListener("visibilitychange", clear);
+    window.removeEventListener("pagehide", clear);
+    window.removeEventListener("blur", clear);
+  };
+
+  // 앱이 실제로 열리면 문서가 background로 가니까 clear 처리
+  document.addEventListener("visibilitychange", clear);
+  window.addEventListener("pagehide", clear);
+  window.addEventListener("blur", clear);
+
+  if (isAndroid) {
+    window.location.href = androidScheme;
+
+    timer = window.setTimeout(() => {
+      window.location.href = androidStore || webFallback || iosStore;
+    }, timeoutMs);
+    return;
+  }
+
+  if (isIOS) {
+    // ✅ iOS: 스킴 시도 후 실패 시 App Store
+    const start = Date.now();
+    window.location.href = iosScheme;
+    timer = window.setTimeout(() => {
+      if (Date.now() - start < timeoutMs + 200) {
+        window.location.href = iosStore || webFallback || androidStore;
+      }
+    }, timeoutMs);
+    return;
+  }
+
+  // ✅ 데스크톱/기타
+  window.location.href = webFallback || iosStore || androidStore;
+}

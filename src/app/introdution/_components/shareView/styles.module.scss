@@ -1,0 +1,19 @@
+.container {
+  position: relative;
+  text-align: center;
+
+  .thumbnail {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 24px;
+    aspect-ratio: 1/1;
+    background-color: $gray-50;
+    border-radius: 8px;
+    overflow: hidden;
+
+    > img {
+      object-fit: contain;
+    }
+  }
+}

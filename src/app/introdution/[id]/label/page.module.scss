@@ -1,0 +1,97 @@
+$--w: 750px;
+$--h: 1050px;
+
+.container {
+  display: flex;
+
+  .front,
+  .back {
+    flex-shrink: 0;
+    position: relative;
+    width: $--w;
+    height: $--h;
+  }
+
+  .front {
+    .bg {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%); /* 중앙 기준 정렬 */
+      transform-origin: center center;
+
+      width: 100%;
+      height: 100%;
+
+      &.rotated {
+        width: $--h;
+        height: $--w;
+        transform: translate(-50%, -50%) rotate(90deg);
+      }
+    }
+  }
+
+  .back {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 45px 45px 52px;
+    background: url("/assets/images/digitalcard_bg.png") center center / cover
+      no-repeat;
+
+    .content {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+
+      > .item {
+        display: flex;
+        padding: 20px 0;
+        gap: 28px;
+
+        .label {
+          flex-shrink: 0;
+          width: 226px;
+          font-size: 36px;
+          font-weight: 400;
+          color: #92ffce;
+          font-family: var(--font-songmyung);
+        }
+
+        .info {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          color: #ffffff;
+          font-size: 32px;
+          font-weight: 500;
+          line-height: 140%;
+          letter-spacing: -0.02rem;
+          word-break: break-all;
+
+          &-sub {
+            color: #ffffffb2;
+            font-weight: 400;
+          }
+
+          .ellipsis {
+            display: -webkit-box;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+          }
+
+          &-main:not(.ellipsis) {
+            display: -webkit-box;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 1;
+          }
+        }
+      }
+    }
+  }
+}

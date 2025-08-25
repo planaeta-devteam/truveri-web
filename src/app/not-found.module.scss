@@ -1,0 +1,15 @@
+.container {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  background-color: $bg-02;
+
+  > img {
+    width: 100%;
+    height: auto;
+  }
+}
