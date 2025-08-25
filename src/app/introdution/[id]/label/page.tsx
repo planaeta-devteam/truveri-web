@@ -15,7 +15,6 @@ const Label = async ({ params }: { params: Params }) => {
       cache: "no-store",
     }
   );
-
   if (!res.ok) {
     notFound();
   }
