@@ -25,23 +25,37 @@ export const fileDownload = async (
   const isIOS = /iPhone|iPad|iPod/i.test(ua);
   const isInApp = /KAKAOTALK|FB_IAB|Instagram|NAVER|Whale/i.test(ua);
 
-  // 안드로이드 인앱만 실제 파일 url 사용
-  // => 안드로이드 인앱(카카오)에서는 download attribute를 지원하기에 실제 파일 url을 사용
-  // => 브라우저에서 attribute가능하지만, 미리보기로 먼저 열리기 때문에 바로 다운로드 가능하도록 dataUrl로 사용
-  if (!(isAndroid && isInApp)) {
+  // 인앱 안드로이드(카카오 등)는 a[href] 원본 URL 열기만 허용되는 경우가 많음 → fetch 생략
+  if (isAndroid && !isInApp) {
     try {
       const res = await fetch(url);
       if (!res.ok) {
         throw new Error(`[${res.status}] 파일을 가져오지 못했습니다.`);
       }
-
       const blob = await res.blob();
-
-      downloadUrl = await blobToDataURL(blob);
+      downloadUrl = URL.createObjectURL(blob);
     } catch (err) {
-      CUSTOM_ERROR(`file download => ${err}`);
+      CUSTOM_ERROR(`AOS WEB file download => ${err} (${ua})`);
     }
   }
+  if (isIOS) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) {
+        throw new Error(`[${res.status}] 파일을 가져오지 못했습니다.`);
+      }
+      const blob = await res.blob();
+      if (isInApp) {
+        downloadUrl = await blobToDataURL(blob);
+      } else {
+        downloadUrl = URL.createObjectURL(blob);
+      }
+    } catch (err) {
+      CUSTOM_ERROR(`IOS file download => ${err} (${ua})`);
+    }
+  }
+
+  // 나머지는 기본 파일url로 a태그 다운로드
 
   const a = document.createElement("a");
   a.href = downloadUrl;
