@@ -21,6 +21,7 @@ const AppBanner = ({ id }: Props) => {
         <span>앱에서 자세히 보기</span>
       </div>
       <button
+        type="button"
         onClick={() =>
           openApp({
             iosScheme: `${APPLINK.IOS.scheme}cardview?cardId=${id}`,
