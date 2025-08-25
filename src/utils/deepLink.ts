@@ -17,8 +17,14 @@ export function openApp({
   timeoutMs = 1200,
 }: OpenAppOpts) {
   const ua = navigator.userAgent || "";
-  const isAndroid = /Android/i.test(ua);
-  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  let curOS = /iPad|iPhone|iPod/.test(ua)
+    ? "iOS"
+    : /android/i.test(ua)
+    ? "Android"
+    : "ETC";
+
+  let appURL = iosScheme;
+  let appStoreURL = iosStore;
 
   let timer: number | null = null;
 
@@ -37,27 +43,35 @@ export function openApp({
   window.addEventListener("pagehide", clear);
   window.addEventListener("blur", clear);
 
-  if (isAndroid) {
-    window.location.href = androidScheme;
+  if (curOS === "iOS") {
+    let isChrome = /Chrome/.test(ua);
+    appURL = iosScheme;
+    appStoreURL = iosStore;
 
-    timer = window.setTimeout(() => {
-      window.location.href = androidStore || webFallback || iosStore;
-    }, timeoutMs);
-    return;
-  }
-
-  if (isIOS) {
-    // ✅ iOS: 스킴 시도 후 실패 시 App Store
-    const start = Date.now();
-    window.location.href = iosScheme;
-    timer = window.setTimeout(() => {
-      if (Date.now() - start < timeoutMs + 200) {
-        window.location.href = iosStore || webFallback || androidStore;
+    window.location.href = appURL;
+    setTimeout(function () {
+      if (isChrome) {
+        window.open(appStoreURL, "_blank");
+      } else {
+        window.location.href = appStoreURL;
       }
-    }, timeoutMs);
-    return;
+    }, 1000);
+  } else if (curOS === "Android") {
+    appURL = androidScheme;
+    appStoreURL = androidStore;
+    let iframe = document.createElement("iframe");
+    iframe.style.display = "none";
+    iframe.src = appURL;
+    document.body.appendChild(iframe);
+    window.location.href = appURL;
+    setTimeout(function () {
+      document.body.removeChild(iframe);
+      window.location.href = appURL;
+    }, 0);
+    setTimeout(function () {
+      window.location.href = appStoreURL;
+    }, 1000);
+  } else {
+    console.log("ETC");
   }
-
-  // ✅ 데스크톱/기타
-  window.location.href = webFallback || iosStore || androidStore;
 }
