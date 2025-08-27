@@ -71,19 +71,23 @@ const Label = async ({ params }: { params: Params }) => {
               <p className={`${S["info-main"]} ${S["ellipsis"]}`}>
                 {data.artistName}
               </p>
-              <p className={`${S["info-sub"]} ${S["ellipsis"]}`}>
-                {data?.artistNameEn}
-              </p>
+              {data?.artistNameEn && (
+                <p className={`${S["info-sub"]} ${S["ellipsis"]}`}>
+                  {data.artistNameEn}
+                </p>
+              )}
             </div>
           </div>
-          <div className={S["item"]}>
-            <span className={S["label"]}>Date of Birth</span>
-            <div className={S["info"]}>
-              <p className={S["info-main"]}>
-                {data.birthDate}~{data.deathDate}
-              </p>
+          {!data.artistYn && (
+            <div className={S["item"]}>
+              <span className={S["label"]}>Date of Birth</span>
+              <div className={S["info"]}>
+                <p className={S["info-main"]}>
+                  {data.birthDate}~{data.deathDate}
+                </p>
+              </div>
             </div>
-          </div>
+          )}
           <div className={S["item"]}>
             <span className={S["label"]}>Type of Art</span>
             <div className={S["info"]}>

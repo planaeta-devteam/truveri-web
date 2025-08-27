@@ -111,6 +111,7 @@ export interface BasicData {
   material: string;
   size: SizeType;
   echoName: ArtType;
+  artistYn: boolean;
   artistName: string;
   artistNameEn?: string;
   birthDate: string;

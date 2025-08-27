@@ -13,61 +13,84 @@ export function openApp({
   iosStore,
   androidScheme,
   androidStore,
-  webFallback,
-  timeoutMs = 1200,
 }: OpenAppOpts) {
   const ua = navigator.userAgent || "";
-  let curOS = /iPad|iPhone|iPod/.test(ua)
-    ? "iOS"
-    : /android/i.test(ua)
-    ? "Android"
-    : "ETC";
-
-  let appURL = iosScheme;
-  let appStoreURL = iosStore;
-
+  const isAndroid = /Android/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  const isChrome = /Chrome/i.test(ua) && !/Edge|OPR|Edg/i.test(ua);
   let timer: number | null = null;
+  let didBackground = false;
 
-  const clear = () => {
+  // 앱이 열려서 페이지가 백그라운드로 가면(또는 숨겨지면) 폴백 취소
+  const cancelFallback = () => {
     if (timer) {
-      window.clearTimeout(timer);
+      clearTimeout(timer);
       timer = null;
     }
-    document.removeEventListener("visibilitychange", clear);
-    window.removeEventListener("pagehide", clear);
-    window.removeEventListener("blur", clear);
   };
 
-  // 앱이 실제로 열리면 문서가 background로 가니까 clear 처리
-  document.addEventListener("visibilitychange", clear);
-  window.addEventListener("pagehide", clear);
-  window.addEventListener("blur", clear);
+  const onVisibility = () => {
+    // 대부분의 브라우저에서 앱 전환 시 hidden 이 되므로 감지 가능
 
-  if (curOS === "iOS") {
+    if (document.hidden) {
+      didBackground = true;
+      cancelFallback();
+      cleanup();
+    }
+  };
+
+  const onBlur = () => {
+    // 보조 감지: 일부 환경에서 blur만 먼저 오는 경우
+    didBackground = true;
+    cancelFallback();
+    // cleanup 은 visibility 로도 들어올 수 있으므로 중복 호출 방지
+    cleanup();
+  };
+
+  const cleanup = () => {
+    document.removeEventListener("visibilitychange", onVisibility);
+    window.removeEventListener("blur", onBlur);
+  };
+
+  document.addEventListener("visibilitychange", onVisibility, { once: false });
+  window.addEventListener("blur", onBlur, { once: false });
+
+  const fallbackDelay = 1000; // 800~1200ms 권장. 필요시 조절
+
+  if (isIOS) {
     let isChrome = /Chrome/.test(ua);
-    appURL = iosScheme;
-    appStoreURL = iosStore;
 
-    window.location.href = appURL;
+    window.location.href = iosScheme;
     setTimeout(function () {
       if (isChrome) {
-        window.open(appStoreURL, "_blank");
+        window.open(iosStore, "_blank");
       } else {
-        window.location.href = appStoreURL;
+        window.location.href = iosStore;
       }
     }, 1000);
-  } else if (curOS === "Android") {
-    appURL = androidScheme;
-    appStoreURL = androidStore;
-    let iframe = document.createElement("iframe");
+  } else if (isAndroid) {
+    // Android: 전통적인 iframe 방식 (에러 화면 방지)
+    const iframe = document.createElement("iframe");
     iframe.style.display = "none";
-    iframe.src = appURL;
+    iframe.src = androidScheme;
     document.body.appendChild(iframe);
-    window.location.href = appURL;
-    setTimeout(function () {
-      window.location.href = appStoreURL;
-    }, 1000);
+
+    // 일부 브라우저는 location 으로도 시도해줘야 트리거 확률 ↑
+    // (원 코드에 맞춰 남김)
+    window.location.href = androidScheme;
+
+    timer = window.setTimeout(() => {
+      if (!didBackground) {
+        window.location.href = androidStore;
+      }
+      // 정리
+      try {
+        document.body.removeChild(iframe);
+      } catch {}
+      cleanup();
+    }, fallbackDelay);
   } else {
-    console.log("ETC");
+    window.location.href = isIOS ? iosStore : androidStore;
+    cleanup();
   }
 }
