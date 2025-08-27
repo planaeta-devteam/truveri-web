@@ -86,6 +86,7 @@ export default async function Introdution({ params }: { params: Params }) {
 
   const {
     title,
+    artistYn,
     artist,
     artType,
     material,
@@ -323,198 +324,203 @@ export default async function Introdution({ params }: { params: Params }) {
         </PageWrap>
       )}
 
-      {artist?.map((item, index) => {
-        const youtubeUrl = setJsonList(item.youtubeUrl) as ArtistLinkJsonType;
-        const education = setJsonList(item.education) as ArtistRangeJsonType;
-        const careerSummary = setJsonList(
-          item.careerSummary
-        ) as ArtistRangeJsonType;
-        const awards = setJsonList(item.awards) as ArtistSimpleJsonType;
-        const literature = setJsonList(item.literature) as ArtistLinkJsonType;
-        const soloExhibitions = setJsonList(
-          item.soloExhibitions
-        ) as ArtistSimpleJsonType;
-        const selectedExhibitions = setJsonList(
-          item.selectedExhibitions
-        ) as ArtistSimpleJsonType;
-        return (
-          <PageWrap
-            text={`Artist Information`}
-            key={item.name + index}
-            footer={index === artist.length - 1 ? "LOGO" : undefined}
-            // pageCount={index + 1}
-            // pageCount={artistBeforeNum + (index + 1)}
-            noHeight
-          >
-            <div className={S["artist"]}>
-              <div className={S["artist-group"]}>
-                <div className={S["artist-info"]}>
-                  <h3>Artist</h3>
-                  <div className={S["artist-info-wrap"]}>
-                    <div className={S["names"]}>
-                      <p className={S["name"]}>{item.name}</p>
-                      {(item?.nameEn || item?.nameEtc) && (
-                        <div className={S["name-etc"]}>
-                          {item?.nameEn && <p>{item.nameEn}</p>}
+      {!artistYn &&
+        artist?.map((item, index) => {
+          const youtubeUrl = setJsonList(item.youtubeUrl) as ArtistLinkJsonType;
+          const education = setJsonList(item.education) as ArtistRangeJsonType;
+          const careerSummary = setJsonList(
+            item.careerSummary
+          ) as ArtistRangeJsonType;
+          const awards = setJsonList(item.awards) as ArtistSimpleJsonType;
+          const literature = setJsonList(item.literature) as ArtistLinkJsonType;
+          const soloExhibitions = setJsonList(
+            item.soloExhibitions
+          ) as ArtistSimpleJsonType;
+          const selectedExhibitions = setJsonList(
+            item.selectedExhibitions
+          ) as ArtistSimpleJsonType;
+          return (
+            <PageWrap
+              text={`Artist Information`}
+              key={item.name + index}
+              footer={index === artist.length - 1 ? "LOGO" : undefined}
+              // pageCount={index + 1}
+              // pageCount={artistBeforeNum + (index + 1)}
+              noHeight
+            >
+              <div className={S["artist"]}>
+                <div className={S["artist-group"]}>
+                  <div className={S["artist-info"]}>
+                    <h3>Artist</h3>
+                    <div className={S["artist-info-wrap"]}>
+                      <div className={S["names"]}>
+                        <p className={S["name"]}>{item.name}</p>
+                        {(item?.nameEn || item?.nameEtc) && (
+                          <div className={S["name-etc"]}>
+                            {item?.nameEn && <p>{item.nameEn}</p>}
+                          </div>
+                        )}
+                      </div>
+                      <div className={S["birth-death"]}>
+                        <div className={S["birth-death-label"]}>
+                          Date of Birth
                         </div>
+                        <div className={S["year"]}>
+                          <div className={S["year-item"]}>{item.birthDate}</div>
+                          <div className={S["year-center"]}>~</div>
+                          <div className={S["year-item"]}>{item.deathDate}</div>
+                        </div>
+                      </div>
+                      <p className={S["nationality"]}>{item.nationality}</p>
+                    </div>
+                  </div>
+                  <div className={S["artist-photo"]}>
+                    {item?.artistPhoto ? (
+                      <img src={item.artistPhoto} alt={`${item.name}_photo`} />
+                    ) : (
+                      <EmptyPhotoIcon width={120} height={120} />
+                    )}
+                  </div>
+                </div>
+                <ArtistGroup text="Education">
+                  {education ? (
+                    <ul className={S["list"]}>
+                      {education.map((edu, index: number) => (
+                        <li key={index} className={S["list-item"]}>
+                          <div className={S["year"]}>
+                            <div className={S["year-item"]}>
+                              {edu.startYear}
+                            </div>
+                            <div className={S["year-center"]}>~</div>
+                            <div className={S["year-item"]}>{edu.endYear}</div>
+                          </div>
+                          <p>{edu.title}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className={S["list"]}>-</p>
+                  )}
+                </ArtistGroup>
+                <ArtistGroup text="Professional Experience">
+                  {careerSummary ? (
+                    <ul className={S["list"]}>
+                      {careerSummary.map((edu, index: number) => (
+                        <li key={index} className={S["list-item"]}>
+                          <div className={S["year"]}>
+                            <div className={S["year-item"]}>
+                              {edu.startYear}
+                            </div>
+                            <div className={S["year-center"]}>~</div>
+                            <div className={S["year-item"]}>{edu.endYear}</div>
+                          </div>
+                          <p>{edu.title}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className={S["list"]}>-</p>
+                  )}
+                </ArtistGroup>
+                <ArtistGroup text="Exhibition Information">
+                  <div className={S["exhibition"]}>
+                    <div className={S["exhibition-wrap"]}>
+                      <p className={S["exhibition-title"]}>Solo Exhibitions</p>
+                      {soloExhibitions ? (
+                        <ul className={S["list"]}>
+                          {soloExhibitions.map((award, index: number) => (
+                            <li key={index} className={S["list-item"]}>
+                              <div className={S["year-item"]}>{award.year}</div>
+                              <p>{award.title}</p>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className={S["list"]}>-</p>
                       )}
                     </div>
-                    <div className={S["birth-death"]}>
-                      <div className={S["birth-death-label"]}>
-                        Date of Birth
-                      </div>
-                      <div className={S["year"]}>
-                        <div className={S["year-item"]}>{item.birthDate}</div>
-                        <div className={S["year-center"]}>~</div>
-                        <div className={S["year-item"]}>{item.deathDate}</div>
-                      </div>
+                    <div className={S["exhibition-wrap"]}>
+                      <p className={S["exhibition-title"]}>Group Exhibitions</p>
+                      {selectedExhibitions ? (
+                        <ul className={S["list"]}>
+                          {selectedExhibitions.map((award, index: number) => (
+                            <li key={index} className={S["list-item"]}>
+                              <div className={S["year-item"]}>{award.year}</div>
+                              <p>{award.title}</p>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className={S["list"]}>-</p>
+                      )}
                     </div>
-                    <p className={S["nationality"]}>{item.nationality}</p>
                   </div>
-                </div>
-                <div className={S["artist-photo"]}>
-                  {item?.artistPhoto ? (
-                    <img src={item.artistPhoto} alt={`${item.name}_photo`} />
+                </ArtistGroup>
+                <ArtistGroup text="Awards, Grants & Fellowship">
+                  {awards ? (
+                    <ul className={S["list"]}>
+                      {awards.map((award, index: number) => (
+                        <li key={index} className={S["list-item"]}>
+                          <div className={S["year-item"]}>{award.year}</div>
+                          <p>{award.title}</p>
+                        </li>
+                      ))}
+                    </ul>
                   ) : (
-                    <EmptyPhotoIcon width={120} height={120} />
+                    <p className={S["list"]}>-</p>
                   )}
-                </div>
+                </ArtistGroup>
+                <ArtistGroup text="Collections">
+                  <p className={S["artist-collection"]}>
+                    {item.collection || "-"}
+                  </p>
+                </ArtistGroup>
+                <ArtistGroup text="Literature">
+                  {literature ? (
+                    <ul className={S["list"]}>
+                      {literature.map((item, index: number) => (
+                        <li key={index} className={S["list-item"]}>
+                          <div className={S["year-item"]}>{item.year}</div>
+                          <a href={item.link} target="_blanck">
+                            {item.title}
+                            <LinkIcon
+                              className={S["linkIcon"]}
+                              width={25}
+                              height={25}
+                            />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className={S["list"]}>-</p>
+                  )}
+                </ArtistGroup>
+                <ArtistGroup text="Video">
+                  {youtubeUrl ? (
+                    <ul className={S["list"]}>
+                      {youtubeUrl.map((video, index: number) => (
+                        <li key={index} className={S["list-item"]}>
+                          <div className={S["year-item"]}>{video.year}</div>
+                          <a href={video.link} target="_blanck">
+                            {video.title}
+                            <LinkIcon
+                              className={S["linkIcon"]}
+                              width={25}
+                              height={25}
+                            />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className={S["list"]}>-</p>
+                  )}
+                </ArtistGroup>
               </div>
-              <ArtistGroup text="Education">
-                {education ? (
-                  <ul className={S["list"]}>
-                    {education.map((edu, index: number) => (
-                      <li key={index} className={S["list-item"]}>
-                        <div className={S["year"]}>
-                          <div className={S["year-item"]}>{edu.startYear}</div>
-                          <div className={S["year-center"]}>~</div>
-                          <div className={S["year-item"]}>{edu.endYear}</div>
-                        </div>
-                        <p>{edu.title}</p>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className={S["list"]}>-</p>
-                )}
-              </ArtistGroup>
-              <ArtistGroup text="Professional Experience">
-                {careerSummary ? (
-                  <ul className={S["list"]}>
-                    {careerSummary.map((edu, index: number) => (
-                      <li key={index} className={S["list-item"]}>
-                        <div className={S["year"]}>
-                          <div className={S["year-item"]}>{edu.startYear}</div>
-                          <div className={S["year-center"]}>~</div>
-                          <div className={S["year-item"]}>{edu.endYear}</div>
-                        </div>
-                        <p>{edu.title}</p>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className={S["list"]}>-</p>
-                )}
-              </ArtistGroup>
-              <ArtistGroup text="Exhibition Information">
-                <div className={S["exhibition"]}>
-                  <div className={S["exhibition-wrap"]}>
-                    <p className={S["exhibition-title"]}>Solo Exhibitions</p>
-                    {soloExhibitions ? (
-                      <ul className={S["list"]}>
-                        {soloExhibitions.map((award, index: number) => (
-                          <li key={index} className={S["list-item"]}>
-                            <div className={S["year-item"]}>{award.year}</div>
-                            <p>{award.title}</p>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className={S["list"]}>-</p>
-                    )}
-                  </div>
-                  <div className={S["exhibition-wrap"]}>
-                    <p className={S["exhibition-title"]}>Group Exhibitions</p>
-                    {selectedExhibitions ? (
-                      <ul className={S["list"]}>
-                        {selectedExhibitions.map((award, index: number) => (
-                          <li key={index} className={S["list-item"]}>
-                            <div className={S["year-item"]}>{award.year}</div>
-                            <p>{award.title}</p>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className={S["list"]}>-</p>
-                    )}
-                  </div>
-                </div>
-              </ArtistGroup>
-              <ArtistGroup text="Awards, Grants & Fellowship">
-                {awards ? (
-                  <ul className={S["list"]}>
-                    {awards.map((award, index: number) => (
-                      <li key={index} className={S["list-item"]}>
-                        <div className={S["year-item"]}>{award.year}</div>
-                        <p>{award.title}</p>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className={S["list"]}>-</p>
-                )}
-              </ArtistGroup>
-              <ArtistGroup text="Collections">
-                <p className={S["artist-collection"]}>
-                  {item.collection || "-"}
-                </p>
-              </ArtistGroup>
-              <ArtistGroup text="Literature">
-                {literature ? (
-                  <ul className={S["list"]}>
-                    {literature.map((item, index: number) => (
-                      <li key={index} className={S["list-item"]}>
-                        <div className={S["year-item"]}>{item.year}</div>
-                        <a href={item.link} target="_blanck">
-                          {item.title}
-                          <LinkIcon
-                            className={S["linkIcon"]}
-                            width={25}
-                            height={25}
-                          />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className={S["list"]}>-</p>
-                )}
-              </ArtistGroup>
-              <ArtistGroup text="Video">
-                {youtubeUrl ? (
-                  <ul className={S["list"]}>
-                    {youtubeUrl.map((video, index: number) => (
-                      <li key={index} className={S["list-item"]}>
-                        <div className={S["year-item"]}>{video.year}</div>
-                        <a href={video.link} target="_blanck">
-                          {video.title}
-                          <LinkIcon
-                            className={S["linkIcon"]}
-                            width={25}
-                            height={25}
-                          />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className={S["list"]}>-</p>
-                )}
-              </ArtistGroup>
-            </div>
-          </PageWrap>
-        );
-      })}
+            </PageWrap>
+          );
+        })}
     </>
   );
 }

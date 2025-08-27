@@ -65,10 +65,6 @@ export function openApp({
     document.body.appendChild(iframe);
     window.location.href = appURL;
     setTimeout(function () {
-      document.body.removeChild(iframe);
-      window.location.href = appURL;
-    }, 0);
-    setTimeout(function () {
       window.location.href = appStoreURL;
     }, 1000);
   } else {

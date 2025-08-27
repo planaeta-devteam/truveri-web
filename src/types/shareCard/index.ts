@@ -89,6 +89,7 @@ export interface CheckedData {
   artType?: ArtType;
   title?: TitleType;
   artist?: ArtistType;
+  artistYn?: boolean;
   size?: SizeType;
   material?: string;
   productionYear?: string;
