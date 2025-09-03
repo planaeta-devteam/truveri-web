@@ -312,14 +312,18 @@ export default async function Introdution({ params }: { params: Params }) {
           footer="TXT"
         >
           <div className={`${S["info"]} ${S["etc"]}`}>
-            <div className={S["item"]}>
-              <h3>Artwork Location</h3>
-              <p>{remarkText || "-"}</p>
-            </div>
-            <div className={S["item"]}>
-              <h3>Note</h3>
-              <p className={S["note"]}>{noteText || "-"}</p>
-            </div>
+            {remarkText && (
+              <div className={S["item"]}>
+                <h3>Artwork Location</h3>
+                <p>{remarkText}</p>
+              </div>
+            )}
+            {noteText && (
+              <div className={S["item"]}>
+                <h3>Note</h3>
+                <p className={S["note"]}>{noteText}</p>
+              </div>
+            )}
           </div>
         </PageWrap>
       )}
