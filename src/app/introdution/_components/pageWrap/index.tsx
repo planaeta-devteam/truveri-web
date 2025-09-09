@@ -20,7 +20,7 @@ const PageWrap = ({
   return (
     <div
       className={S["container"]}
-      style={{ height: noHeight ? "auto" : "1122px" }}
+      style={{ height: noHeight ? "auto" : "1060px" }}
     >
       <div className={S["pageHeader"]}>
         <h1>{text}</h1>
