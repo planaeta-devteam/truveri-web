@@ -47,30 +47,23 @@ const PageWrap = ({
       </div>
       <div className={S["line"]} />
       <div className={S["content"]}>{children}</div>
-      {footer ? (
-        <>
-          <div className={S["line"]} />
-          <div className={S["footer"]}>
-            {footer === "LOGO" ? (
-              <div className={S["footer-logo"]}>
-                <FooterLogo height={20} />
-              </div>
-            ) : (
-              <p className={S["footer-txt"]}>
-                This material has been reproduced and communicated to you by or
-                on behalf of the Di Digital Card holder in accordance with
-                section 113p of the Copyright Act 1968 (Act). The material in
-                this communication may be subject to copyright under the Act.
-                Any further reproduction or communication of this material by
-                you may be subject of copyright protection under the Act © 2025
-                Planaeta
-              </p>
-            )}
+      <div className={S["line"]} />
+      <div className={S["footer"]}>
+        {footer === "LOGO" ? (
+          <div className={S["footer-logo"]}>
+            <FooterLogo height={20} />
           </div>
-        </>
-      ) : (
-        <div className={S["empty"]} />
-      )}
+        ) : (
+          <p className={S["footer-txt"]}>
+            This material has been reproduced and communicated to you by or on
+            behalf of the Di Digital Card holder in accordance with section 113p
+            of the Copyright Act 1968 (Act). The material in this communication
+            may be subject to copyright under the Act. Any further reproduction
+            or communication of this material by you may be subject of copyright
+            protection under the Act © 2025 Planaeta
+          </p>
+        )}
+      </div>
     </div>
   );
 };
