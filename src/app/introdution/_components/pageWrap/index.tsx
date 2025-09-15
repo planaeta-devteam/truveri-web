@@ -1,6 +1,6 @@
 "use client";
 
-import { PropsWithChildren, useEffect, useRef } from "react";
+import { PropsWithChildren, useEffect, useRef, useState } from "react";
 import { FooterLogo } from "@icons/index";
 import S from "./styles.module.scss";
 
@@ -17,15 +17,33 @@ const PageWrap = ({
   pageCount,
   noHeight,
 }: HeaderProps) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState<string | number>("auto");
+
+  useEffect(() => {
+    if (noHeight && containerRef.current) {
+      // auto 상태로 먼저 렌더링 → 실제 높이 측정
+      const measuredHeight = containerRef.current.scrollHeight;
+
+      // 1060으로 나눈 뒤 올림
+      const pageCount = Math.ceil(measuredHeight / 1060);
+
+      // 최종 높이값 = pageCount * 1060
+      setHeight(pageCount * 1060);
+    } else {
+      setHeight(1060);
+    }
+  }, [noHeight]);
+
   return (
     <div
+      ref={containerRef}
       className={S["container"]}
-      style={{ height: noHeight ? "auto" : "1060px" }}
+      style={{ height: noHeight ? height : 1060 }}
     >
       <div className={S["pageHeader"]}>
         <h1>{text}</h1>
         {pageCount && <span>{String(pageCount).padStart(2, "0")}</span>}
-        {/* <SimpleLogo /> */}
       </div>
       <div className={S["line"]} />
       <div className={S["content"]}>{children}</div>
